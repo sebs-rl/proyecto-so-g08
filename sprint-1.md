@@ -30,7 +30,7 @@ Comandos: `lsblk`, `df -h`, `cat /etc/fstab`
 
 ### Particionado manual del disco
 
-![Particionado manual de Pop!_OS](evidencias/maquina-virtual-grafica/particionado.png)
+![Particionado manual de Pop!_OS](img/particionado.png)
 
 ### Comandos de verificación del particionado
 
