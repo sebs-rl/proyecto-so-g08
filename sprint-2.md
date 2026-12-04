@@ -6,7 +6,7 @@
 
 ## Entorno de trabajo
 
-- **VM gráfica:** Pop!_OS.
+- **VM gráfica:** pop-os_26.04_amd64_generic_8.
 - **VM de consola:** AlmaLinux.
 
 ## Actividades
