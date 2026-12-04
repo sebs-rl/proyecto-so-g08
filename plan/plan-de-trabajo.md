@@ -6,10 +6,10 @@
 
 | Integrante | Rol | Qué hace |
 |---|---|---|
-|	Jorge Arley	| Docker y scripts | Por definir |
-|	Saray Quintero  | Maquinas Virtuales y red | Por definir |
-|	Sebastian Ramirez	| Coordinación y repositorio | Por definir |
-|	Daniel Realpe	| Sitio web | Por definir |
+|	Jorge Arley	| Docker y scripts | sprint-1.md |
+|	Saray Quintero  | Maquinas Virtuales y red | sprint-1.md |
+|	Sebastian Ramirez	| Coordinación y repositorio | plan-de-trabajo.md, ficha-version.md, sprint-1.md |
+|	Daniel Realpe	| Sitio web | README.md, sprint-1.md |
 
 ---
 
