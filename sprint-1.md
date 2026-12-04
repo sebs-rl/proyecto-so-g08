@@ -59,21 +59,14 @@ Herramientas instaladas: make, rsync, curl, git y wget.
 
 Comandos: `lsblk`, `df -h`, `cat /etc/fstab`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`
 
-### Comandos
+### Comandos del almacenamiento
 
-![Captura 4: lsblk y df -h en g08-consola](img/comandos.png)
+![Captura 4: lsblk y df -h cat /etc/fstab en g08-consola](img/comandos.png)
 
-Salida de `make --version`. Confirma que `make` quedó instalado y funcionando.
-![Captura 5: make --version](img/make.png)
+### Version de herramientas
 
-Salida de `rsync --version`. Confirma que `rsync` quedó instalado y funcionando.
-![Captura 5: rsync --version](img/rsync.png)
-
-Salida de `curl --version` y `git --version`. Confirma que ambas herramientas quedaron instaladas y funcionando.
-![Captura 5: curl --version y git --version](img/curl-git.png)
-
-Salida de `wget --version`. Confirma que `wget` quedó instalado y funcionando.
-![Captura 5: wget --version](img/wget.png)
+![Captura 5: las cinco herramientas mostrando su versión](img/versiones.png)
+![Captura 5: las cinco herramientas mostrando su versión](img/version.png)
 
 
 ## 3. Red
