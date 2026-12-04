@@ -59,12 +59,9 @@ Herramientas instaladas: make, rsync, curl, git y wget.
 
 Comandos: `lsblk`, `df -h`, `cat /etc/fstab`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`
 
-Salida de `lsblk` y `df -h`. Muestra el disco de 25 GB dividido manualmente en las particiones `/`, `/boot`, swap, `/home` y `/var`, con el tamaño y el espacio usado de cada una.
-![Captura 4: lsblk y df -h en g08-consola](img/almacenamiento.png)
+### Comandos
 
-
-Salida de `cat /etc/fstab`. Confirma que las particiones creadas durante la instalación se montan automáticamente al arrancar el sistema.
-![Captura 4: cat /etc/fstab en g08-consola](img/fstab.png)
+![Captura 4: lsblk y df -h en g08-consola](img/comandos.png)
 
 Salida de `make --version`. Confirma que `make` quedó instalado y funcionando.
 ![Captura 5: make --version](img/make.png)
