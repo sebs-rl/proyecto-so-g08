@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +7,6 @@
     <title>Sprint 1 | Grupo 08</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body class="sprint-page">
 
 <header class="hero">
@@ -15,7 +15,6 @@
             <span class="logo-icon">SO</span>
             <span class="logo-text">Grupo 08</span>
         </a>
-
         <div class="nav-links">
             <a href="index.html">Inicio</a>
             <a href="#grafica">VM gráfica</a>
@@ -23,9 +22,10 @@
             <a href="#red">Red</a>
             <a href="#ssh">SSH</a>
             <a href="#instantaneas">Instantáneas</a>
+            <a href="#codigo">Código</a>
+            <a href="#video">Video</a>
         </div>
     </nav>
-
     <div class="hero-content container">
         <span class="eyebrow">SISTEMAS OPERATIVOS · 2026-2</span>
         <h1>Sprint 1 <span>Montaje de máquinas virtuales</span></h1>
@@ -37,217 +37,363 @@
 
 <main class="container">
 
+    <section class="sprint-card">
+        <h2>Recuperación del Sprint 1</h2>
+        <p>Las evidencias actualizadas corresponden a la recuperación realizada el 4 de diciembre de 2026. Se corrigieron las configuraciones pendientes y se verificó el funcionamiento de ambas máquinas virtuales.</p>
+    </section>
+
     <section class="sprint-card" id="grafica">
         <h2>1. Máquina virtual gráfica</h2>
-        <h3>Pop!_OS — g08-grafica</h3>
-
-        <!-- Agregar explicación del procedimiento realizado -->
+        <h3>Pop!_OS 26.04 LTS — g08-grafica</h3>
+        <p>Se utilizó Pop!_OS con el entorno de escritorio COSMIC en VirtualBox, con un disco virtual de 25 GiB. Durante la recuperación se corrigió el hostname a g08-grafica y se verificaron las aplicaciones instaladas.</p>
 
         <h3>Particionado manual</h3>
-
         <table class="sprint-table">
             <thead>
                 <tr>
                     <th>Partición</th>
-                    <th>Tamaño registrado</th>
+                    <th>Tamaño</th>
                     <th>Justificación</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><td>/</td><td>13,3 GiB</td><td>Pendiente</td></tr>
-                <tr><td>Swap</td><td>2 GiB</td><td>Pendiente</td></tr>
-                <tr><td>/home</td><td>9,7 GiB</td><td>Pendiente</td></tr>
+                <tr><td>/</td><td>13,3 GiB</td><td>Sistema operativo y programas.</td></tr>
+                <tr><td>Swap</td><td>2 GiB</td><td>Apoyo a la memoria RAM.</td></tr>
+                <tr><td>/home</td><td>9,7 GiB</td><td>Archivos personales del usuario.</td></tr>
             </tbody>
         </table>
 
-        <h3>Comandos de verificación</h3>
-        <pre><code>lsblk
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/particionado.png" alt="Particionado manual de Pop!_OS">
+            <figcaption>Particionado manual durante la instalación original.</figcaption>
+        </figure>
+
+        <h3>Versión y hostname</h3>
+        <pre><code>date
+hostnamectl
+cat /etc/os-release</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-version-hostname.png" alt="Versión y hostname">
+            <figcaption>Verificación del sistema operativo y nombre de la máquina.</figcaption>
+        </figure>
+
+        <h3>Verificación del almacenamiento</h3>
+        <pre><code>date
+lsblk
 df -h
 cat /etc/fstab</code></pre>
 
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/particionado.png" alt="Particionado manual de Pop!_OS">
-            <figcaption>Particionado manual del disco.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-particionado-verificado.png" alt="Verificación de particiones">
+            <figcaption>Comprobación de las particiones del sistema.</figcaption>
         </figure>
 
-        <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/comandos.png" alt="Comandos de almacenamiento">
-            <figcaption>Verificación del almacenamiento.</figcaption>
-        </figure>
+        <p>Se liberaron aproximadamente 4 GiB de la partición raíz mediante la eliminación de un archivo swap adicional, conservando la partición swap original.</p>
 
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/navegadores.png" alt="Navegadores instalados">
-            <figcaption>Navegadores.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-correccion-almacenamiento.png" alt="Corrección del almacenamiento">
+            <figcaption>Corrección del espacio disponible en la raíz.</figcaption>
         </figure>
 
+        <h3>Navegadores</h3>
+        <p>Se comprobó el funcionamiento de Firefox y Chromium.</p>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/editores.png" alt="Evidencia de editores">
-            <figcaption>Editores de texto.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-navegadores-verificados.png" alt="Firefox y Chromium">
+            <figcaption>Navegadores en funcionamiento.</figcaption>
+        </figure>
+
+        <h3>Editores de texto</h3>
+        <p>Se verificaron los editores nano y gedit.</p>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-editores-verificados.png" alt="Editores de texto">
+            <figcaption>Funcionamiento de los editores.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-grafica/grafica-editores-versiones.png" alt="Versiones de los editores">
+            <figcaption>Verificación de las versiones instaladas.</figcaption>
         </figure>
     </section>
 
     <section class="sprint-card" id="consola">
         <h2>2. Máquina virtual de consola</h2>
-        <h3>AlmaLinux — g08-consola</h3>
+        <h3>AlmaLinux 10.3 — g08-consola</h3>
+        <p>Durante la recuperación se realizó una nueva instalación utilizando AlmaLinux 10.3 minimal para la arquitectura x86_64_v2, sin entorno gráfico. La máquina cuenta con 4 GiB de RAM, dos procesadores virtuales y un disco de 25 GiB.</p>
 
-        <!-- Agregar explicación del procedimiento realizado -->
-
+        <h3>Particionado manual</h3>
         <table class="sprint-table">
             <thead>
                 <tr>
                     <th>Partición</th>
-                    <th>Tamaño registrado</th>
+                    <th>Tamaño</th>
                     <th>Justificación</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><td>/</td><td>5 GB</td><td>Pendiente</td></tr>
-                <tr><td>/var</td><td>10 GB</td><td>Pendiente</td></tr>
-                <tr><td>Swap</td><td>1 GB</td><td>Pendiente</td></tr>
-                <tr><td>/home</td><td>1 GB</td><td>Pendiente</td></tr>
+                <tr><td>/</td><td>10 GiB</td><td>Sistema operativo y herramientas.</td></tr>
+                <tr><td>/home</td><td>3 GiB</td><td>Archivos personales del usuario.</td></tr>
+                <tr><td>/var</td><td>8 GiB</td><td>Registros, datos variables y servicios como Docker.</td></tr>
+                <tr><td>/boot</td><td>1 GiB</td><td>Kernel y archivos de arranque.</td></tr>
+                <tr><td>Swap</td><td>2 GiB</td><td>Memoria de intercambio.</td></tr>
+                <tr><td>BIOS Boot</td><td>1 MiB</td><td>Arranque mediante GRUB en BIOS y GPT.</td></tr>
             </tbody>
         </table>
 
-        <h3>Comandos de almacenamiento</h3>
-        <pre><code>lsblk
-df -h
-cat /etc/fstab</code></pre>
-
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/almacenamiento.png" alt="Comandos lsblk y df -h">
-            <figcaption>Almacenamiento de AlmaLinux.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-particionado-manual.png" alt="Particionado manual de AlmaLinux">
+            <figcaption>Configuración manual de las particiones.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-resumen-particionado.png" alt="Resumen del particionado">
+            <figcaption>Confirmación de los cambios del disco.</figcaption>
         </figure>
 
+        <h3>Instalación del sistema</h3>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/fstab.png" alt="Archivo fstab">
-            <figcaption>Contenido de /etc/fstab.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-configuracion-hostname.png" alt="Configuración del hostname">
+            <figcaption>Configuración del nombre g08-consola.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-resumen-instalacion.png" alt="Resumen de instalación">
+            <figcaption>Configuración de la instalación mínima.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-instalacion-completada.png" alt="Instalación completada">
+            <figcaption>Finalización de la instalación.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-verificacion-sistema.png" alt="Verificación del sistema">
+            <figcaption>Verificación del sistema instalado.</figcaption>
+        </figure>
+
+        <h3>Verificación del almacenamiento</h3>
+        <pre><code>date
+lsblk
+df -h
+cat /etc/fstab</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-verificacion-particiones.png" alt="Verificación de particiones">
+            <figcaption>Comprobación de las particiones independientes.</figcaption>
         </figure>
 
         <h3>Herramientas instaladas</h3>
-
-        <pre><code>make --version
-rsync --version
-curl --version
-git --version
-wget --version</code></pre>
-
+        <pre><code>sudo dnf install -y make rsync curl git wget</code></pre>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/make.png" alt="Versión de make">
-            <figcaption>make --version</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-versiones-herramientas.png" alt="Versiones de herramientas">
+            <figcaption>Verificación de las cinco herramientas solicitadas.</figcaption>
         </figure>
 
+        <h3>Make</h3>
+        <p>Se creó un Makefile y se ejecutó make para comprobar su funcionamiento.</p>
+        <pre><code>cat Makefile
+make</code></pre>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/rsync.png" alt="Versión de rsync">
-            <figcaption>rsync --version</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-prueba-make.png" alt="Prueba de make">
+            <figcaption>Ejecución correcta de make.</figcaption>
         </figure>
 
+        <h3>Rsync</h3>
+        <p>Se sincronizó un archivo entre dos directorios.</p>
+        <pre><code>rsync -av origen/ destino/
+ls -l destino/
+cat destino/prueba.txt</code></pre>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/curl-git.png" alt="Versiones de curl y git">
-            <figcaption>curl y git.</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-prueba-rsync.png" alt="Prueba de rsync">
+            <figcaption>Sincronización y comprobación del archivo.</figcaption>
         </figure>
 
+        <h3>Curl</h3>
+        <p>Se realizó una solicitud HTTP y se obtuvo una respuesta exitosa.</p>
+        <pre><code>curl -I https://example.com</code></pre>
         <figure>
-            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/img/wget.png" alt="Versión de wget">
-            <figcaption>wget --version</figcaption>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-prueba-curl.png" alt="Prueba de curl">
+            <figcaption>Respuesta HTTP 200.</figcaption>
+        </figure>
+
+        <h3>Git</h3>
+        <p>Se inicializó un repositorio local y se agregó un archivo al área de preparación.</p>
+        <pre><code>git init
+git add prueba.txt
+git status</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-prueba-git.png" alt="Prueba de git">
+            <figcaption>Inicialización y verificación del repositorio local.</figcaption>
+        </figure>
+
+        <h3>Wget</h3>
+        <p>Se descargó una página web y se verificó su contenido.</p>
+        <pre><code>wget https://example.com --output-document=ejemplo.html
+ls -lh ejemplo.html
+head -c 300 ejemplo.html</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/maquina-virtual-consola/consola-prueba-wget.png" alt="Prueba de wget">
+            <figcaption>Descarga exitosa del archivo HTML.</figcaption>
         </figure>
     </section>
 
     <section class="sprint-card" id="red">
         <h2>3. Configuración de red</h2>
-        <h3>Configuración requerida</h3>
-        <p>Adaptador 1: NAT.</p>
-        <p>Adaptador 2: red solo-anfitrión.</p>
+        <p>Se configuraron dos adaptadores en cada máquina virtual: NAT para el acceso a internet y solo anfitrión para la comunicación entre las máquinas.</p>
 
-        <pre><code>ip a
-ping</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/consola-configuracion-red.png" alt="Red de consola">
+            <figcaption>Adaptador solo anfitrión de AlmaLinux.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/grafica-configuracion-red.png" alt="Red de gráfica">
+            <figcaption>Adaptador solo anfitrión de Pop!_OS.</figcaption>
+        </figure>
 
-        <p class="pending">Evidencias pendientes de incorporar.</p>
+        <h3>Direcciones IP</h3>
+        <table class="sprint-table">
+            <thead>
+                <tr>
+                    <th>Máquina</th>
+                    <th>NAT</th>
+                    <th>Solo anfitrión</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>g08-grafica</td><td>10.0.2.15</td><td>192.168.56.102</td></tr>
+                <tr><td>g08-consola</td><td>10.0.2.15</td><td>192.168.56.101</td></tr>
+            </tbody>
+        </table>
+        <p>Direcciones asignadas durante las pruebas.</p>
+        <pre><code>date
+ip a</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/consola-direccion-ip.png" alt="IP de consola">
+            <figcaption>Interfaces de red de AlmaLinux.</figcaption>
+        </figure>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/grafica-direccion-ip.png" alt="IP de gráfica">
+            <figcaption>Interfaces de red de Pop!_OS.</figcaption>
+        </figure>
+
+        <h3>Ping desde gráfica hacia consola</h3>
+        <pre><code>date
+ping -c 4 192.168.56.101</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/grafica-ping-consola.png" alt="Ping hacia consola">
+            <figcaption>Cuatro paquetes recibidos y 0 % de pérdida.</figcaption>
+        </figure>
+
+        <h3>Ping desde consola hacia gráfica</h3>
+        <pre><code>date
+ping -c 4 192.168.56.102</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/red/consola-ping-grafica.png" alt="Ping hacia gráfica">
+            <figcaption>Cuatro paquetes recibidos y 0 % de pérdida.</figcaption>
+        </figure>
+
+        <p>Los resultados confirman la comunicación bidireccional entre las máquinas virtuales.</p>
     </section>
 
     <section class="sprint-card" id="ssh">
         <h2>4. Conexión SSH</h2>
+        <p>Se verificó que el servidor OpenSSH estuviera instalado, habilitado y activo en AlmaLinux, escuchando en el puerto 22.</p>
+        <pre><code>date
+rpm -q openssh-server
+systemctl status sshd --no-pager</code></pre>
 
-        <pre><code>ssh usuario@direccion-de-la-consola</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/ssh/consola-servidor-ssh.png" alt="Servidor SSH">
+            <figcaption>Servidor OpenSSH activo en AlmaLinux.</figcaption>
+        </figure>
 
-        <p class="pending">Evidencia pendiente de incorporar.</p>
+        <h3>Conexión remota</h3>
+        <p>Desde Pop!_OS se inició una sesión remota hacia la máquina de consola.</p>
+        <pre><code>ssh grupo08@192.168.56.101</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/ssh/grafica-conexion-ssh.png" alt="Conexión SSH">
+            <figcaption>Inicio exitoso de la sesión remota.</figcaption>
+        </figure>
+
+        <h3>Verificación de la sesión</h3>
+        <pre><code>hostname
+whoami
+date
+pwd</code></pre>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/ssh/grafica-verificacion-ssh.png" alt="Verificación SSH">
+            <figcaption>Comprobación del usuario y hostname de la máquina remota.</figcaption>
+        </figure>
     </section>
 
     <section class="sprint-card" id="instantaneas">
         <h2>5. Instantáneas</h2>
+        <p>Se creó una instantánea llamada instalacion-limpia en cada máquina virtual, con ambas máquinas apagadas y después de completar las configuraciones de la recuperación. Estas permiten conservar un punto de restauración antes del Sprint 2.</p>
 
-        <p>Nombre requerido: instalacion-limpia.</p>
-        <p>Máquinas: g08-grafica y g08-consola.</p>
+        <h3>Máquina gráfica</h3>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/instantaneas/grafica-instantanea.png" alt="Instantánea gráfica">
+            <figcaption>Instantánea instalacion-limpia de g08-grafica.</figcaption>
+        </figure>
 
-        <p class="pending">Evidencias pendientes de incorporar.</p>
+        <h3>Máquina de consola</h3>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/instantaneas/consola-instantanea.png" alt="Instantánea consola">
+            <figcaption>Instantánea instalacion-limpia de g08-consola.</figcaption>
+        </figure>
     </section>
 
-    <section class="sprint-card">
-        <h2>Código del Sprint 1</h2>
+    <section class="sprint-card" id="codigo">
+        <h2>6. Código del Sprint 1</h2>
+        <p>Se almacenó el código asignado al grupo 08 en el directorio personal del usuario principal de ambas máquinas.</p>
 
-        <pre><code>cat codigo_sprint1.txt
-date</code></pre>
+        <pre><code>date
+echo "YD08-CKSU" &gt; ~/codigo_sprint1.txt
+cat ~/codigo_sprint1.txt</code></pre>
 
-        <p class="pending">Pendiente de verificar.</p>
+        <h3>Máquina gráfica</h3>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/codigo-sprint1/grafica-codigo-sprint1.png" alt="Código en gráfica">
+            <figcaption>Verificación del código en Pop!_OS.</figcaption>
+        </figure>
+
+        <h3>Máquina de consola</h3>
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/codigo-sprint1/consola-codigo-sprint1.png" alt="Código en consola">
+            <figcaption>Verificación del código en AlmaLinux.</figcaption>
+        </figure>
     </section>
 
     <section class="sprint-card" id="video">
-        <h2>Video del Sprint 1</h2>
+        <h2>7. Video de sustentación</h2>
+        <p>Pendiente de grabación y publicación.</p>
+    </section>
 
-        <p class="pending">Pendiente de publicación.</p>
+    <section class="sprint-card" id="conclusion">
+        <h2>8. Conclusión</h2>
+        <p>Durante la recuperación del Sprint 1 se corrigieron las configuraciones pendientes de las máquinas virtuales, se realizó el particionado manual de AlmaLinux y se verificó el funcionamiento de las herramientas solicitadas.</p>
+        <p>También se comprobó la comunicación mediante ping y SSH, se crearon las instantáneas y se almacenó el código del grupo en ambas máquinas.</p>
+    </section>
 
-        <!-- Insertar aquí el video de YouTube -->
+    <section class="sprint-card" id="ia">
+        <h2>9. Declaración de uso de inteligencia artificial</h2>
+        <p>Se utilizó ChatGPT como herramienta de apoyo para la orientación técnica, resolución de problemas, organización de evidencias y redacción de la documentación durante la recuperación. Las configuraciones y pruebas fueron ejecutadas en las máquinas virtuales y se documentaron mediante capturas reales.</p>
     </section>
 
     <section class="sprint-card">
-        <h2>Participación de los integrantes</h2>
-
-        <table class="sprint-table">
-            <thead>
-                <tr>
-                    <th>Integrante</th>
-                    <th>Aporte realizado</th>
-                    <th>Commits</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>Saray Quintero Díaz</td><td>Pendiente</td><td>Por verificar</td></tr>
-                <tr><td>Sebastián Ramírez</td><td>Pendiente</td><td>Por verificar</td></tr>
-                <tr><td>Jorge Arley Muriel</td><td>Pendiente</td><td>Por verificar</td></tr>
-                <tr><td>Daniel Alejandro Realpe</td><td>Pendiente</td><td>Por verificar</td></tr>
-            </tbody>
-        </table>
-    </section>
-
-    <section class="sprint-card">
-        <h2>Fuentes consultadas</h2>
-
-        <p>Guías de Sistemas Operativos proporcionadas por el docente.</p>
-
+        <h2>Documentación complementaria</h2>
         <p>
-            <a href="https://github.com/joalcasta-uv/so-proyecto-final-demo">
-                Repositorio de ejemplo del profesor
-            </a>
+            <a href="https://github.com/sebs-rl/proyecto-so-g08/blob/main/sprint-1.md">Documentación del Sprint 1</a>
         </p>
-
-        <h3>Declaración de uso de inteligencia artificial</h3>
-
-        <!-- Registrar las herramientas utilizadas y su propósito -->
+        <p>
+            <a href="https://github.com/sebs-rl/proyecto-so-g08/tree/main/evidencias">Repositorio de evidencias</a>
+        </p>
+        <p>
+            <a href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/">Historial de commits</a>
+        </p>
     </section>
 
 </main>
 
 <footer class="footer">
     <div class="container">
-        <h3>Grupo 08 — Sistemas Operativos</h3>
-        <p>Universidad del Valle | 2026-2</p>
-
-        <a class="btn btn-outline" href="index.html">
-            Volver al inicio
-        </a>
-
-        <a class="btn btn-outline" href="https://github.com/sebs-rl/proyecto-so-g08">
-            Repositorio GitHub
-        </a>
+        <p>Grupo 08 | Sistemas Operativos | Universidad del Valle - Sede Yumbo</p>
+        <p>2026-2</p>
     </div>
 </footer>
 
