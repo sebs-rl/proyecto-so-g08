@@ -59,7 +59,7 @@ Se verificó el funcionamiento de Firefox y Chromium.
 
 ### Editores de texto
 
-Se verificó el funcionamiento de nano y gedit.
+Se verificó el funcionamiento de GNU Nano y Visual Studio Code mediante la creación y apertura de un mismo archivo de texto llamado evidencia.txt.
 
 ![Editores](evidencias/maquina-virtual-grafica/grafica-editores-verificados.png)
 
