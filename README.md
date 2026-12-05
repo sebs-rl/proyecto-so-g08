@@ -23,11 +23,11 @@ También vamos a configurar la comunicación entre ambas máquinas mediante red 
 
 ## Distribuciones asignadas
 
-| Uso | Distribución |
-|---|---|
-| Máquina virtual gráfica | Pop!_OS |
-| Máquina virtual de consola | AlmaLinux |
-| Imagen base de Docker | Debian |
+| Uso | Distribución | Versión |
+|---|---|---|
+| Máquina virtual gráfica | Pop!_OS | 26.04 LTS |
+| Máquina virtual de consola | AlmaLinux | 10.3 Minimal (x86_64_v2) |
+| Imagen base de Docker | Debian | 13 (Trixie) |
 
 ## Etapas del proyecto
 
@@ -38,10 +38,32 @@ También vamos a configurar la comunicación entre ambas máquinas mediante red 
 
 ## Documentación
 
-En la carpeta `plan` se encuentran los documentos iniciales del proyecto:
+### Sprint 0 - Arranque
 
 - [Plan de trabajo](plan/plan-de-trabajo.md): responsabilidades de los integrantes y cronograma de actividades.
 - [Ficha de versiones](plan/ficha-version.md): información técnica de las distribuciones asignadas al grupo.
+
+### Sprint 1 - Montaje
+
+Durante la recuperación del 4 de diciembre de 2026 se corrigieron las configuraciones pendientes de las máquinas virtuales y se completaron las pruebas de funcionamiento.
+
+- [Documentación del Sprint 1](sprint-1.md).
+- [Archivo HTML del Sprint 1](docs/sprint1.html).
+- [Evidencias de la máquina virtual gráfica](evidencias/maquina-virtual-grafica/).
+- [Evidencias de la máquina virtual de consola](evidencias/maquina-virtual-consola/).
+- [Configuración de red y pruebas de conectividad](evidencias/red/).
+- [Conexión SSH](evidencias/ssh/).
+- [Instantáneas](evidencias/instantaneas/).
+- [Código del Sprint 1](evidencias/codigo-sprint1/).
+
+### Sprint 2 - Servicios
+
+- [Documentación del Sprint 2](sprint-2.md).
+
+## Sitio web del proyecto
+
+- [GitHub Pages](https://sebs-rl.github.io/proyecto-so-g08/).
+- [Historial de commits](https://github.com/sebs-rl/proyecto-so-g08/commits/main/).
 
 ## Objetivo
 
