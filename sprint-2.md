@@ -40,6 +40,8 @@
 
 ### 6. Script de consola
 - Codigo
+
+![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/206b662aee027ea32cab3d5e3b82798da619b49c/sprint2jj/Captura%20de%20pantalla%202026-12-11%20102449.png)
   
 - evidencias
   
