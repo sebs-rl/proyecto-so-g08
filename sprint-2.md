@@ -40,6 +40,7 @@
 
 ### 6. Script de consola
 - Codigo
+  
 #!/bin/bash
 
 if [ "$#" -ne 1 ]; then
