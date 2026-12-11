@@ -58,9 +58,10 @@
 
 ### 8. Docker Engine
 - docker version
+  
+![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/7ca3fbc20648be3ba19db51eeb7e2fd9c935e1df/sprint2jj/Captura%20de%20pantalla%202026-12-11%20122648.png)
 
 ![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/54db8365797aad35517d6b9e43167273a081ad13/sprint2jj/Captura%20de%20pantalla%202026-12-11%20131310.png)
-![image alt]
 
 - hello-world
 
