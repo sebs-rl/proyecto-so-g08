@@ -44,6 +44,8 @@
 ![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/206b662aee027ea32cab3d5e3b82798da619b49c/sprint2jj/Captura%20de%20pantalla%202026-12-11%20102449.png)
   
 - evidencias
+
+![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/91ff4a38ee3453e979a884588ee2ed02b8fb2893/sprint2jj/Captura%20de%20pantalla%202026-12-11%20102625.png)
   
 - Comprobar un caso exitoso y uno fallido.
   
