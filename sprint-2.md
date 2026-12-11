@@ -39,8 +39,54 @@
 - Comprobar su ejecución desde el entorno gráfico.
 
 ### 6. Script de consola
-- Crear un script con argumentos y validaciones.
-- Incluir mensajes claros y códigos de salida.
+- Codigo
+- #!/bin/bash
+
+if [ "$#" -ne 1 ]; then
+    echo "ERROR: Debes indicar un nombre para la copia."
+    echo "Uso: $0 nombre_copia"
+    exit 1
+fi
+
+NOMBRE="$1"
+echo "DEBUG: El nombre recibido es: [$NOMBRE]"
+
+if [[ -z "$NOMBRE" || "$NOMBRE" == *[!a-zA-Z0-9_-]* ]]; then
+    echo "ERROR: El nombre solo puede contener letras, numeros, guiones y guiones bajos"
+    exit 2
+fi
+
+ORIGEN="/srv/proyecto"
+DESTINO="/var/backups"
+
+if [ ! -d "$ORIGEN" ]; then
+    echo "ERROR:No existe la carpeta $ORIGEN."
+    exit 3
+fi
+
+if [ ! -r "$ORIGEN" ]; then
+    echo "ERROR:No tienes permisos para leer $ORIGEN."
+    exit 4
+fi
+
+if ! mkdir -p "$DESTINO"; then
+    echo "ERROR: No se puedo crear $DESTINO."
+    exit 5
+fi
+
+ARCHIVO="$DESTINO/${NOMBRE}_$(date +%Y%m%d_%H%M%S).tar.gz"
+
+if tar -czf "$ARCHIVO" -C /srv proyecto && [ -s "$ARCHIVO" ]; then
+    echo "EXITO: Copia de seguridad creada correctamente."
+    echo "Ubicacion:$ARCHIVO"
+    exit 0
+else
+    rm -f "$ARCHIVO"
+    echo "ERROR no se puede crear la copia de seguridad."
+    exit 6
+fi
+- evidencias
+  
 - Comprobar un caso exitoso y uno fallido.
 
 ### 7. Procesos
