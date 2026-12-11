@@ -44,6 +44,7 @@
 - evidencias
   
 - Comprobar un caso exitoso y uno fallido.
+  
   ![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/32fcd6bb0acad2c0b9cb6d91652152cf58863b0e/sprint2jj/Captura%20de%20pantalla%202026-12-11%20101825.png)
 
 ### 7. Procesos
