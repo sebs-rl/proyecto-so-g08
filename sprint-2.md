@@ -57,15 +57,17 @@
 - Identificar procesos en ejecución.
 
 ### 8. Docker Engine
-- Instalar Docker Engine.
-- Agregar el usuario al grupo `docker`.
-- Comprobar que `docker ps` funciona sin sudo.
-- Habilitar el servicio Docker.
-- Ejecutar `hello-world`.
-- Consultar `docker version` y `docker info`.
-- Identificar Docker Root Dir.
-- Consultar el almacenamiento con `df -h /var/lib/docker`.
-- Explicar por qué pertenecer al grupo docker equivale a tener privilegios de administrador.
+- docker version
+
+![image alt]
+
+- hello-world
+
+![image alt]
+  
+- docker info (Docker Root Dir) y df -h /var/lib/docker
+  
+![image alt]
 
 ## Entregables
 
