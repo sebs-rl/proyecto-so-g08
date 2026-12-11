@@ -64,7 +64,7 @@
 
 - hello-world
 
-![image alt]
+![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/5453b5bcfcade7ba60c86e37fdea97e2bf8cae3b/sprint2jj/Captura%20de%20pantalla%202026-12-11%20125620.png)
   
 - docker info (Docker Root Dir) y df -h /var/lib/docker
   
