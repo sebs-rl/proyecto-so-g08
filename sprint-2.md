@@ -68,7 +68,7 @@
   
 - docker info (Docker Root Dir) y df -h /var/lib/docker
   
-![image alt]
+![image alt](https://github.com/sebs-rl/proyecto-so-g08/blob/01918e66eea6e6f71734b51ab9c2c38ebd4bc559/sprint2jj/Captura%20de%20pantalla%202026-12-11%20130427.png)
 
 ## Entregables
 
