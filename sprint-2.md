@@ -40,7 +40,7 @@
 
 ### 6. Script de consola
 - Codigo
-- #!/bin/bash
+#!/bin/bash
 
 if [ "$#" -ne 1 ]; then
     echo "ERROR: Debes indicar un nombre para la copia."
