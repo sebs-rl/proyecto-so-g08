@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Organizador de textos
+Comment=Organiza archivos de texto
+Exec=/home/grupo08/scripts/organizador.sh
+Icon=folder-documents
+Terminal=false
+Categories=Utility;
