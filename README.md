@@ -59,6 +59,16 @@ Durante la recuperación del 4 de diciembre de 2026 se corrigieron las configura
 ### Sprint 2 - Servicios
 
 - [Documentación del Sprint 2](sprint-2.md).
+- [Página web del Sprint 2](docs/sprint2.html).
+- [Usuarios y grupos](evidencias/sprint2/usuarios-grupos/).
+- [Permisos y configuración de sudo](evidencias/sprint2/sudo-permisos/).
+- [Configuración del firewall](evidencias/sprint2/firewall/).
+- [Configuración de llaves SSH](evidencias/sprint2/llave-ssh/).
+- [Script de organización gráfica](evidencias/sprint2/script-grafico/).
+- [Script de respaldo en consola](evidencias/sprint2/script-consola/).
+- [Administración de procesos](evidencias/sprint2/procesos/).
+- [Instalación y configuración de Docker](evidencias/sprint2/docker/).
+- [Código del Sprint 2](evidencias/sprint2/codigo-sprint2/).
 
 ## Sitio web del proyecto
 
