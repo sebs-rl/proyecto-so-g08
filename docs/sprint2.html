@@ -42,6 +42,368 @@
             permisos, seguridad, servicios, scripts, procesos y Docker.
         </p>
     </section>
+    
+<section class="sprint-card" id="usuarios-grupos">
+    <h2>1. Usuarios y grupos</h2>
+
+    <p>
+        En esta actividad se realizó la creación de usuarios y grupos
+        en AlmaLinux, con el propósito de organizar el acceso al sistema
+        y administrar los permisos sobre los recursos del proyecto.
+    </p>
+
+    <h3>Creación de usuarios</h3>
+    <p>
+        Se crearon las cuentas de usuario necesarias para realizar
+        las pruebas de acceso y administración.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/usuarios-grupos/consola-creacion-usuarios.png"
+             alt="Creación de usuarios en AlmaLinux">
+        <figcaption>Creación de usuarios en el sistema.</figcaption>
+    </figure>
+
+    <h3>Creación del grupo del proyecto</h3>
+    <p>
+        Se creó un grupo para organizar a los usuarios que participan
+        en el proyecto y facilitar la administración de permisos.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/usuarios-grupos/consola-grupo-proyecto.png"
+             alt="Creación del grupo del proyecto">
+        <figcaption>Creación del grupo del proyecto.</figcaption>
+    </figure>
+
+    <h3>Configuración de permisos</h3>
+    <p>
+        Se configuraron los permisos de la carpeta
+        <code>/srv/proyecto</code> para controlar quién puede acceder
+        a los archivos y directorios.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/usuarios-grupos/consola-permisos-proyecto.png"
+             alt="Configuración de permisos de la carpeta del proyecto">
+        <figcaption>Permisos asignados a la carpeta del proyecto.</figcaption>
+    </figure>
+
+    <h3>Pruebas de acceso</h3>
+    <p>
+        Se realizaron pruebas para comprobar que un usuario autorizado
+        pudiera acceder a la carpeta y que un usuario sin los permisos
+        correspondientes tuviera el acceso denegado.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/usuarios-grupos/consola-acceso-permitido.png"
+             alt="Prueba de acceso permitido">
+        <figcaption>Acceso permitido a un usuario autorizado.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="../evidencias/sprint2/usuarios-grupos/consola-acceso-denegado.png"
+             alt="Prueba de acceso denegado">
+        <figcaption>Acceso denegado a un usuario sin permisos.</figcaption>
+    </figure>
+</section>
+
+<section class="sprint-card" id="sudo-permisos">
+    <h2>2. Sudo y permisos</h2>
+
+    <p>
+        En esta actividad se configuraron los permisos de administración
+        en AlmaLinux, diferenciando los usuarios que pueden ejecutar
+        comandos privilegiados mediante sudo de aquellos que no tienen
+        autorización. También se realizaron pruebas con chmod y chown.
+    </p>
+
+    <h3>Configuración del grupo wheel</h3>
+    <p>
+        Se verificó la pertenencia al grupo wheel, utilizado en AlmaLinux
+        para conceder privilegios de administración mediante sudo.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/sudo-permisos/consola-grupo-wheel.png"
+             alt="Configuración del grupo wheel">
+        <figcaption>Verificación del grupo wheel.</figcaption>
+    </figure>
+
+    <h3>Prueba de sudo permitido</h3>
+    <p>
+        Se comprobó que el usuario autorizado pudiera ejecutar
+        comandos administrativos mediante sudo.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/sudo-permisos/consola-sudo-permitido.png"
+             alt="Prueba de sudo permitido">
+        <figcaption>Ejecución autorizada de comandos con sudo.</figcaption>
+    </figure>
+
+    <h3>Prueba de sudo denegado</h3>
+    <p>
+        Se verificó que un usuario sin privilegios administrativos
+        no pudiera ejecutar comandos que requieren autorización.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/sudo-permisos/consola-sudo-denegado.png"
+             alt="Prueba de sudo denegado">
+        <figcaption>Acceso administrativo denegado.</figcaption>
+    </figure>
+
+    <h3>Modificación de permisos con chmod</h3>
+    <p>
+        Se utilizó chmod para modificar los permisos de archivos
+        y comprobar las restricciones de lectura, escritura y ejecución.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/sudo-permisos/consola-prueba-chmod.png"
+             alt="Prueba del comando chmod">
+        <figcaption>Modificación de permisos mediante chmod.</figcaption>
+    </figure>
+
+    <h3>Cambio de propietario con chown</h3>
+    <p>
+        Se utilizó chown para modificar el propietario de un archivo
+        y verificar la administración de la propiedad de los recursos.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/sudo-permisos/consola-prueba-chown.png"
+             alt="Prueba del comando chown">
+        <figcaption>Cambio de propietario mediante chown.</figcaption>
+    </figure>
+</section>
+
+<section class="sprint-card" id="firewall">
+    <h2>3. Configuración del firewall</h2>
+
+    <p>
+        En esta actividad se configuró el firewall de AlmaLinux para
+        controlar las conexiones de red. Se permitió el servicio SSH
+        y se habilitó el puerto 8080 para comprobar la comunicación
+        entre la máquina virtual de consola y la máquina gráfica.
+    </p>
+
+    <h3>Configuración del firewall</h3>
+    <p>
+        Se verificó el estado del firewall y las reglas establecidas
+        para controlar el tráfico de red.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/firewall/consola-firewall-configurado.png"
+             alt="Configuración del firewall en AlmaLinux">
+        <figcaption>Firewall configurado en la máquina virtual de consola.</figcaption>
+    </figure>
+
+    <h3>Servidor en el puerto 8080</h3>
+    <p>
+        Se inició un servidor utilizando el puerto 8080 para realizar
+        las pruebas de conectividad desde la máquina virtual gráfica.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/firewall/consola-servidor-8080.png"
+             alt="Servidor ejecutándose en el puerto 8080">
+        <figcaption>Servidor activo en el puerto 8080.</figcaption>
+    </figure>
+
+    <h3>Regla de acceso al puerto 8080</h3>
+    <p>
+        Se verificó la regla del firewall que permite las conexiones
+        al puerto utilizado por el servidor.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/firewall/consola-firewall-puerto-8080.png"
+             alt="Regla del firewall para el puerto 8080">
+        <figcaption>Verificación de la regla del puerto 8080.</figcaption>
+    </figure>
+
+    <h3>Prueba de conexión permitida</h3>
+    <p>
+        Desde la máquina virtual gráfica se comprobó el acceso
+        al servicio permitido por el firewall.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/firewall/grafica-firewall-acceso-permitido.png"
+             alt="Acceso permitido desde la máquina gráfica">
+        <figcaption>Conexión permitida desde la máquina virtual gráfica.</figcaption>
+    </figure>
+
+    <h3>Prueba de conexión bloqueada</h3>
+    <p>
+        También se realizó una prueba de conexión a un servicio
+        no autorizado para comprobar el bloqueo del tráfico.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/firewall/grafica-firewall-acceso-bloqueado.png"
+             alt="Acceso bloqueado por el firewall">
+        <figcaption>Conexión bloqueada por las reglas del firewall.</figcaption>
+    </figure>
+</section>
+
+<section class="sprint-card" id="ssh">
+    <h2>4. Llaves SSH y actualización del sistema</h2>
+
+    <p>
+        En esta actividad se configuró la autenticación mediante
+        llaves SSH entre las máquinas virtuales del proyecto.
+        También se realizó la actualización del sistema operativo
+        de la máquina virtual de consola.
+    </p>
+
+    <h3>Generación del par de llaves SSH</h3>
+    <p>
+        Desde la máquina virtual gráfica se generó un par de llaves
+        SSH, compuesto por una llave privada y una llave pública,
+        para permitir una conexión segura con la máquina de consola.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/llave-ssh/grafica-generacion-llaves-ssh.png"
+             alt="Generación de llaves SSH en la máquina gráfica">
+        <figcaption>Generación del par de llaves SSH.</figcaption>
+    </figure>
+
+    <h3>Copia de la llave pública</h3>
+    <p>
+        Se transfirió la llave pública desde la máquina gráfica
+        hacia la máquina de consola para configurar la autenticación.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/llave-ssh/grafica-copia-llave-publica.png"
+             alt="Copia de la llave pública SSH">
+        <figcaption>Transferencia de la llave pública a la máquina de consola.</figcaption>
+    </figure>
+
+    <h3>Conexión SSH sin contraseña</h3>
+    <p>
+        Se verificó la conexión remota mediante SSH, comprobando
+        que el usuario pudiera ingresar a la máquina de consola
+        sin introducir la contraseña de la cuenta.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/llave-ssh/grafica-ssh-sin-contrasena.png"
+             alt="Conexión SSH sin contraseña">
+        <figcaption>Autenticación SSH mediante llave pública.</figcaption>
+    </figure>
+
+    <h3>Actualización del sistema</h3>
+    <p>
+        Finalmente, se ejecutó el proceso de actualización
+        de paquetes en la máquina virtual AlmaLinux para
+        mantener el sistema actualizado.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/llave-ssh/consola-actualizacion-sistema.png"
+             alt="Actualización del sistema AlmaLinux">
+        <figcaption>Actualización de paquetes en AlmaLinux.</figcaption>
+    </figure>
+</section>
+
+<section class="sprint-card" id="script-grafico">
+    <h2>5. Script gráfico</h2>
+
+    <p>
+        En esta actividad se desarrolló un script Bash para facilitar
+        la organización de archivos mediante una interfaz gráfica.
+        También se creó un lanzador de escritorio para ejecutar
+        el programa desde el entorno gráfico de Pop!_OS.
+    </p>
+
+    <h3>Archivo del script</h3>
+    <p>
+        Se creó el archivo <code>organizador.sh</code>, encargado
+        de ejecutar las operaciones de organización de archivos.
+    </p>
+
+    <p>
+        <a href="../evidencias/sprint2/script-grafico/organizador.sh"
+           target="_blank">Consultar código del script organizador.sh</a>
+    </p>
+
+    <h3>Lanzador de escritorio</h3>
+    <p>
+        Se creó el archivo <code>organizador.desktop</code> para
+        permitir la ejecución del script desde el entorno gráfico.
+    </p>
+
+    <p>
+        <a href="../evidencias/sprint2/script-grafico/organizador.desktop"
+           target="_blank">Consultar lanzador organizador.desktop</a>
+    </p>
+
+    <h3>Selección de carpeta</h3>
+    <p>
+        Se comprobó la apertura del selector gráfico de carpetas
+        para elegir el directorio que se desea organizar.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/script-grafico/grafica-organizador-seleccion-carpeta.png"
+             alt="Selección de carpeta desde el organizador gráfico">
+        <figcaption>Selector gráfico para elegir la carpeta.</figcaption>
+    </figure>
+
+    <h3>Resultado de la ejecución</h3>
+    <p>
+        Se ejecutó el organizador desde el entorno gráfico y
+        se verificó su funcionamiento mediante el resultado obtenido.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/script-grafico/grafica-organizador-resultado.png"
+             alt="Resultado de ejecución del organizador gráfico">
+        <figcaption>Resultado de la ejecución del script organizador.</figcaption>
+    </figure>
+</section>
+
+<section class="sprint-card" id="script-consola">
+    <h2>6. Script de consola</h2>
+
+    <p>
+        En esta actividad se desarrolló un script Bash para realizar
+        tareas de respaldo desde la terminal de AlmaLinux.
+        Se realizaron pruebas para verificar su ejecución y
+        observar su comportamiento ante diferentes condiciones.
+    </p>
+
+    <h3>Archivo del script de respaldo</h3>
+    <p>
+        Se creó el archivo <code>respaldo.sh</code>, que contiene
+        el procedimiento de respaldo desarrollado para esta actividad.
+    </p>
+
+    <p>
+        <a href="../evidencias/sprint2/script-consola/respaldo.sh"
+           target="_blank">Consultar código del script respaldo.sh</a>
+    </p>
+
+    <h3>Pruebas de funcionamiento</h3>
+    <p>
+        Se ejecutó el script desde la consola y se realizaron
+        pruebas para comprobar tanto el caso exitoso como
+        el comportamiento ante una ejecución fallida.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/script-consola/consola-respaldo-pruebas.png"
+             alt="Pruebas de ejecución del script de respaldo">
+        <figcaption>Pruebas de funcionamiento del script de respaldo en AlmaLinux.</figcaption>
+    </figure>
+</section>
 
     <section class="sprint-card" id="procesos">
         <h2>7. Gestión de procesos</h2>
@@ -159,6 +521,80 @@ renice 5 -p PID</code></pre>
         </figure>
 
     </section>
+
+<section class="sprint-card" id="docker">
+    <h2>8. Instalación y configuración de Docker Engine</h2>
+
+    <p>
+        En esta actividad se instaló y verificó Docker Engine
+        en la máquina virtual de consola AlmaLinux. Se realizaron
+        pruebas para comprobar la instalación, la ejecución
+        de contenedores y el almacenamiento utilizado por Docker.
+    </p>
+
+    <h3>Verificación de la versión y permisos</h3>
+    <p>
+        Se consultó la versión de Docker Engine y se verificaron
+        los permisos necesarios para utilizar el servicio.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/docker/consola-docker-version-permisos.png"
+             alt="Versión y permisos de Docker Engine">
+        <figcaption>Verificación de la versión y los permisos de Docker.</figcaption>
+    </figure>
+
+    <h3>Ejecución del contenedor hello-world</h3>
+    <p>
+        Se ejecutó la imagen hello-world para comprobar que Docker
+        pudiera descargar una imagen y ejecutar correctamente
+        un contenedor.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/docker/consola-docker-hello-world.png"
+             alt="Ejecución del contenedor hello-world">
+        <figcaption>Prueba de funcionamiento mediante hello-world.</figcaption>
+    </figure>
+
+    <h3>Verificación de los servicios activos</h3>
+    <p>
+        Se revisó el estado de los servicios relacionados con Docker
+        para comprobar su funcionamiento en el sistema.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/docker/consola-docker-servicios-activos.png"
+             alt="Servicios activos de Docker">
+        <figcaption>Verificación de los servicios activos de Docker.</figcaption>
+    </figure>
+
+    <h3>Verificación del almacenamiento</h3>
+    <p>
+        Se consultó la información de Docker y el espacio disponible
+        en el sistema de archivos para identificar el directorio
+        utilizado para almacenar los datos de Docker.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/docker/consola-docker-verificacion-almacenamiento.png"
+             alt="Verificación del almacenamiento de Docker">
+        <figcaption>Comprobación del almacenamiento utilizado por Docker.</figcaption>
+    </figure>
+
+    <h3>Ampliación del espacio de almacenamiento</h3>
+    <p>
+        Se documentó la ampliación del espacio destinado
+        al almacenamiento de Docker en el sistema.
+    </p>
+
+    <figure>
+        <img src="../evidencias/sprint2/docker/consola-docker-var-ampliado.png"
+             alt="Ampliación del almacenamiento de Docker">
+        <figcaption>Espacio de almacenamiento de Docker ampliado.</figcaption>
+    </figure>
+</section>
+
 
     <section class="sprint-card" id="conclusion">
         <h2>Conclusión</h2>
