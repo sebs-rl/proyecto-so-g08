@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint 2 | Grupo 08</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="sprint-page">
+
+<header class="hero">
+    <nav class="navbar container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SO</span>
+            <span class="logo-text">Grupo 08</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="#procesos">Procesos</a>
+            <a href="#conclusion">Conclusión</a>
+        </div>
+    </nav>
+
+    <div class="hero-content container">
+        <span class="eyebrow">SISTEMAS OPERATIVOS · 2026-2</span>
+        <h1>Sprint 2 <span>Servicios y administración del sistema</span></h1>
+        <p class="hero-description">
+            Universidad del Valle - Sede Yumbo | Grupo 08
+        </p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="sprint-card">
+        <h2>Introducción al Sprint 2</h2>
+        <p>
+            En este sprint se desarrollan actividades de administración
+            del sistema operativo AlmaLinux, incluyendo usuarios,
+            permisos, seguridad, servicios, scripts, procesos y Docker.
+        </p>
+    </section>
+
+    <section class="sprint-card" id="procesos">
+        <h2>7. Gestión de procesos</h2>
+
+        <h3>Introducción</h3>
+        <p>
+            La gestión de procesos permite consultar, supervisar y
+            administrar los programas que se encuentran en ejecución
+            dentro del sistema operativo. En AlmaLinux se utilizaron
+            diferentes herramientas para identificar procesos,
+            consultar sus estados y administrar sus prioridades.
+        </p>
+
+        <h3>Consulta de procesos</h3>
+        <p>
+            Se utilizaron los comandos ps, top, htop, pstree y pgrep
+            para consultar los procesos activos y observar información
+            como identificadores PID, usuarios, estados y relaciones
+            entre procesos.
+        </p>
+
+        <pre><code>ps -e -o pid,ppid,user,stat,comm
+top
+htop
+pstree -p
+pgrep -a bash
+pgrep -a systemd</code></pre>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-consulta-procesos.png"
+                 alt="Consulta de procesos en AlmaLinux">
+            <figcaption>
+                Consulta de procesos mediante las herramientas de Linux.
+            </figcaption>
+        </figure>
+
+        <h3>Estados de los procesos</h3>
+        <p>
+            Se identificaron los diferentes estados que puede presentar
+            un proceso durante su ejecución, utilizando la información
+            proporcionada por el sistema.
+        </p>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-estados-procesos.png"
+                 alt="Estados de los procesos">
+            <figcaption>
+                Identificación de los estados de los procesos.
+            </figcaption>
+        </figure>
+
+        <h3>Finalización de procesos</h3>
+        <p>
+            Se practicó la finalización de procesos mediante las
+            herramientas kill y pkill, que permiten enviar señales
+            a procesos identificados por su PID o por su nombre.
+        </p>
+
+        <pre><code>kill PID
+pkill nombre_proceso</code></pre>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-finalizacion-procesos.png"
+                 alt="Finalización de procesos">
+            <figcaption>
+                Pruebas de finalización de procesos.
+            </figcaption>
+        </figure>
+
+        <h3>Procesos detenidos</h3>
+        <p>
+            Se observó el comportamiento de un proceso detenido
+            y su identificación mediante las herramientas de
+            administración de procesos.
+        </p>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-proceso-detenido-proc.png"
+                 alt="Proceso detenido">
+            <figcaption>
+                Evidencia de un proceso detenido.
+            </figcaption>
+        </figure>
+
+        <h3>Administración de prioridades</h3>
+        <p>
+            Se utilizaron nice y renice para trabajar con la prioridad
+            de ejecución de los procesos. Estos comandos permiten
+            establecer o modificar el valor de prioridad de un proceso.
+        </p>
+
+        <pre><code>nice -n 10 comando
+renice 5 -p PID</code></pre>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-prioridad-procesos.png"
+                 alt="Prioridad de procesos">
+            <figcaption>
+                Administración de prioridades de los procesos.
+            </figcaption>
+        </figure>
+
+        <h3>Procesos zombi</h3>
+        <p>
+            Se realizó una prueba para observar la aparición de un
+            proceso zombi y reconocer su estado dentro del sistema.
+        </p>
+
+        <figure>
+            <img src="../evidencias/sprint2/procesos/consola-ejecucion-zombi.png"
+                 alt="Ejecución de proceso zombi">
+            <figcaption>
+                Evidencia de ejecución y observación de un proceso zombi.
+            </figcaption>
+        </figure>
+
+    </section>
+
+    <section class="sprint-card" id="conclusion">
+        <h2>Conclusión</h2>
+        <p>
+            Durante esta actividad se utilizaron herramientas de Linux
+            para consultar, supervisar y administrar procesos en
+            AlmaLinux, identificando sus estados y trabajando con
+            prioridades y finalización de procesos.
+        </p>
+    </section>
+
+    <section class="sprint-card">
+        <h2>Documentación complementaria</h2>
+        <p>
+            <a href="https://github.com/sebs-rl/proyecto-so-g08/blob/main/sprint-2.md">
+                Documentación del Sprint 2
+            </a>
+        </p>
+        <p>
+            <a href="https://github.com/sebs-rl/proyecto-so-g08/tree/main/evidencias/sprint2">
+                Repositorio de evidencias
+            </a>
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>Grupo 08 | Sistemas Operativos | Universidad del Valle - Sede Yumbo</p>
+        <p>2026-2</p>
+    </div>
+</footer>
+
+</body>
+</html>
