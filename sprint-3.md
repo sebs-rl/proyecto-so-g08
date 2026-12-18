@@ -10,11 +10,11 @@
 
 ## Introducción
 
-Durante el Sprint 3 se realizaron actividades relacionadas con la creación de una imagen Docker utilizando Debian 13, la construcción y administración de contenedores y la publicación de la imagen en Docker Hub.
+Durante el Sprint 3 se desarrollarán actividades relacionadas con la creación de imágenes personalizadas mediante Docker, administración de contenedores, publicación de imágenes en Docker Hub y despliegue de aplicaciones en Kubernetes.
 
-Para estas actividades se utilizó la máquina virtual de consola AlmaLinux, donde se encontraba instalado Docker Engine.
+Las actividades se realizarán principalmente en la máquina virtual de consola AlmaLinux, aprovechando la instalación de Docker Engine realizada durante el Sprint 
 
-Las evidencias se encuentran organizadas en el directorio `evidencias/sprint3/`.
+Las evidencias se organizarán en el directorio evidencias/sprint3/.
 
 ---
 
