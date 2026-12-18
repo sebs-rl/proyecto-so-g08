@@ -70,6 +70,14 @@ Durante la recuperación del 4 de diciembre de 2026 se corrigieron las configura
 - [Instalación y configuración de Docker](evidencias/sprint2/docker/).
 - [Código del Sprint 2](evidencias/sprint2/codigo-sprint2/).
 
+### Sprint 3 - Cierre
+
+- [Documentación del Sprint 3](sprint-3.md).
+- [Página web del Sprint 3](docs/sprint3.html).
+- [Construcción de la imagen Docker](evidencias/sprint3/dockerfile/).
+- [Administración de contenedores](evidencias/sprint3/contenedor/).
+- [Publicación y descarga de la imagen en Docker Hub](evidencias/sprint3/dockerhub/).
+
 ## Sitio web del proyecto
 
 - [GitHub Pages](https://sebs-rl.github.io/proyecto-so-g08/).
