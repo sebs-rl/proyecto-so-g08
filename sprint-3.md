@@ -10,11 +10,11 @@
 
 ## Introducción
 
-Durante el Sprint 3 se desarrollarán actividades relacionadas con la creación de imágenes personalizadas mediante Docker, administración de contenedores, publicación de imágenes en Docker Hub y despliegue de aplicaciones en Kubernetes.
+Durante el Sprint 3 se desarrollaron actividades relacionadas con la creación de imágenes personalizadas mediante Docker, administración de contenedores, publicación de imágenes en Docker Hub y despliegue de aplicaciones en Kubernetes.
 
-Las actividades se realizarán principalmente en la máquina virtual de consola AlmaLinux, aprovechando la instalación de Docker Engine realizada durante el Sprint 
+Las actividades se realizaron principalmente en la máquina virtual de consola AlmaLinux, aprovechando la instalación de Docker Engine realizada durante el Sprint 2.
 
-Las evidencias se organizarán en el directorio evidencias/sprint3/.
+Las evidencias se encuentran en el directorio `evidencias/sprint3/`.
 
 ---
 
@@ -34,6 +34,8 @@ Se incluyeron las instrucciones necesarias para actualizar los repositorios, ins
 - Configuración de Bash como terminal inicial.
 
 ### Dockerfile
+
+[Archivo Dockerfile del proyecto](Dockerfile).
 
 ```dockerfile
 FROM debian:13
@@ -105,12 +107,16 @@ Se trabajó con la ejecución interactiva del contenedor y con comandos para con
 ### Comandos de referencia
 
 ```bash
-docker run -it --name contenedor-g08 g08-debian:1.0
+docker run -it --name g08-prueba g08-debian:1.0 bash
 docker ps
+docker exec g08-prueba whoami
+docker logs --tail 15 g08-prueba
+docker inspect --format 'Nombre={{.Name}} Usuario={{.Config.User}} Estado={{.State.Status}}' g08-prueba
+docker stop g08-prueba
 docker ps -a
-docker exec -it contenedor-g08 bash
-docker stop contenedor-g08
-docker rm contenedor-g08
+docker rm g08-prueba
+docker ps -a
+docker images
 ```
 
 ### Evidencias
@@ -147,12 +153,15 @@ También se realizó el proceso de descarga de la imagen, con el propósito de c
 
 ```bash
 docker login
-docker tag g08-debian:1.0 USUARIO_DOCKERHUB/g08-debian:1.0
-docker push USUARIO_DOCKERHUB/g08-debian:1.0
-docker pull USUARIO_DOCKERHUB/g08-debian:1.0
+docker tag g08-debian:1.0 quinterosaray/g08-debian:1.0
+docker push quinterosaray/g08-debian:1.0
+docker logout
+docker image rm g08-debian:1.0 quinterosaray/g08-debian:1.0
+docker pull quinterosaray/g08-debian:1.0
+docker run --rm quinterosaray/g08-debian:1.0 whoami
 ```
 
-> `USUARIO_DOCKERHUB` representa el nombre de usuario utilizado en Docker Hub.
+> Repositorio público: [`quinterosaray/g08-debian:1.0`](https://hub.docker.com/r/quinterosaray/g08-debian/tags).
 
 ### Evidencias
 
@@ -174,12 +183,77 @@ docker pull USUARIO_DOCKERHUB/g08-debian:1.0
 
 ---
 
-## 5. Actividades en desarrollo
+## 5. Despliegue en Kubernetes
 
-Se contempla el trabajo con Kubernetes como parte de las actividades de cierre del proyecto. Esta actividad continúa en desarrollo y se documentará cuando se completen las pruebas y se disponga de las evidencias correspondientes.
+### Inicio de Minikube y verificación del nodo
+```bash
+minikube start
+minikube kubectl -- get nodes
+minikube kubectl -- get pods -A
+```
+
+![Nodo Minikube Ready y pods del sistema Running](evidencias/sprint3/kubernetes/consola-kubernetes-nodo-ready.png)
+
+*Nodo minikube en estado Ready y pods del sistema en ejecución.*
+
+### Configuración del Deployment
+[Consultar deployment.yaml en el repositorio](deployment.yaml)
+```bash
+cat deployment.yaml
+```
+
+![Contenido de deployment.yaml con dos réplicas](evidencias/sprint3/kubernetes/consola-kubernetes-deployment-yaml.png)
+
+*Deployment g08-debian: imagen quinterosaray/g08-debian:1.0, dos réplicas y comando sleep infinity.*
+
+### Despliegue de dos réplicas
+```bash
+minikube kubectl -- apply -f deployment.yaml
+minikube kubectl -- rollout status deployment/g08-debian --timeout=300s
+minikube kubectl -- get deployments
+minikube kubectl -- get pods -o wide
+```
+
+![Deployment con dos réplicas disponibles y dos pods Running](evidencias/sprint3/kubernetes/consola-kubernetes-dos-replicas.png)
+
+*Deployment 2/2 y ambos pods en estado Running.*
+
+### Verificación dentro de un pod
+```bash
+minikube kubectl -- exec -it deployment/g08-debian -- bash
+whoami
+git --version
+exit
+```
+
+![Terminal dentro del pod con el usuario grupo08 y Git instalado](evidencias/sprint3/kubernetes/consola-kubernetes-usuario-git.png)
+
+*Usuario grupo08 y Git 2.47.3 dentro del pod.*
+
+### Escalamiento a cuatro réplicas
+```bash
+minikube kubectl -- scale deployment/g08-debian --replicas=4
+minikube kubectl -- rollout status deployment/g08-debian --timeout=180s
+minikube kubectl -- get pods -o wide
+```
+
+![Cuatro pods en ejecución tras el escalamiento](evidencias/sprint3/kubernetes/consola-kubernetes-cuatro-replicas.png)
+
+*Cuatro pods disponibles en estado Running tras el escalamiento.*
+
+### Eliminación y recreación de un pod
+```bash
+minikube kubectl -- get pods
+minikube kubectl -- delete pod g08-debian-f496dbf98-44t6h
+minikube kubectl -- get pods
+```
+
+![Listado de cuatro pods antes y después de eliminar uno](evidencias/sprint3/kubernetes/consola-kubernetes-recreacion-pod.png)
+
+*Listado antes y después: pod terminado en 44t6h eliminado; nuevo pod rmxp2; cuatro pods Running.*
 
 ---
 
 ## Conclusión
 
-Durante este sprint se avanzó en la creación de una imagen Docker basada en Debian 13, la construcción y administración de contenedores y la publicación de la imagen en Docker Hub. Estas actividades permitieron aplicar los conocimientos sobre contenedores y fortalecer el manejo de herramientas de virtualización y administración de sistemas. Las actividades restantes del cierre del proyecto continuarán documentándose a medida que se completen.
+Durante este sprint se avanzó en la creación de una imagen Docker basada en Debian 13, la construcción y administración de contenedores y la publicación de la imagen en Docker Hub y su despliegue en Kubernetes. Estas actividades permitieron aplicar los conocimientos sobre contenedores y fortalecer el manejo de herramientas de virtualización y administración de sistemas.
