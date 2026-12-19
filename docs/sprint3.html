@@ -20,6 +20,7 @@
             <a href="#dockerfile">Dockerfile</a>
             <a href="#contenedores">Contenedores</a>
             <a href="#dockerhub">Docker Hub</a>
+            <a href="#kubernetes">Kubernetes</a>
         </div>
     </nav>
 
@@ -40,7 +41,7 @@
             Durante este sprint se avanzó en la creación de una imagen
             Docker basada en Debian 13 (Trixie), la construcción y
             administración de contenedores y la publicación de la
-            imagen en Docker Hub.
+            imagen en Docker Hub y su despliegue en Kubernetes.
         </p>
         <p>
             Las actividades se realizaron en la máquina virtual de
@@ -56,6 +57,8 @@
             como imagen base, de acuerdo con la distribución asignada
             al Grupo 08.
         </p>
+
+        <p><a href="https://github.com/sebs-rl/proyecto-so-g08/blob/main/Dockerfile">Consultar Dockerfile en el repositorio</a></p>
 
         <h3>Configuración realizada</h3>
         <ul>
@@ -100,12 +103,16 @@ docker images</code></pre>
         </p>
 
         <h3>Comandos de referencia</h3>
-        <pre><code>docker run -it --name contenedor-g08 g08-debian:1.0
+        <pre><code>docker run -it --name g08-prueba g08-debian:1.0 bash
 docker ps
+docker exec g08-prueba whoami
+docker logs --tail 15 g08-prueba
+docker inspect --format 'Nombre={{.Name}} Usuario={{.Config.User}} Estado={{.State.Status}}' g08-prueba
+docker stop g08-prueba
 docker ps -a
-docker exec -it contenedor-g08 bash
-docker stop contenedor-g08
-docker rm contenedor-g08</code></pre>
+docker rm g08-prueba
+docker ps -a
+docker images</code></pre>
 
         <figure>
             <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/contenedor/consola-docker-contenedor-interactivo.png"
@@ -138,13 +145,15 @@ docker rm contenedor-g08</code></pre>
 
         <h3>Comandos de referencia</h3>
         <pre><code>docker login
-docker tag g08-debian:1.0 USUARIO_DOCKERHUB/g08-debian:1.0
-docker push USUARIO_DOCKERHUB/g08-debian:1.0
-docker pull USUARIO_DOCKERHUB/g08-debian:1.0</code></pre>
+docker tag g08-debian:1.0 quinterosaray/g08-debian:1.0
+docker push quinterosaray/g08-debian:1.0
+docker logout
+docker image rm g08-debian:1.0 quinterosaray/g08-debian:1.0
+docker pull quinterosaray/g08-debian:1.0
+docker run --rm quinterosaray/g08-debian:1.0 whoami</code></pre>
 
         <p>
-            <code>USUARIO_DOCKERHUB</code> representa el nombre de
-            usuario utilizado en Docker Hub.
+            Repositorio público: <a href="https://hub.docker.com/r/quinterosaray/g08-debian/tags">quinterosaray/g08-debian:1.0</a>.
         </p>
 
         <figure>
@@ -172,14 +181,75 @@ docker pull USUARIO_DOCKERHUB/g08-debian:1.0</code></pre>
         </figure>
     </section>
 
-    <section class="sprint-card">
-        <h2>4. Actividades en desarrollo</h2>
-        <p>
-            Las actividades relacionadas con Kubernetes forman parte
-            del cierre del proyecto y continúan en desarrollo. Sus
-            procedimientos y evidencias se incorporarán a la
-            documentación cuando se completen las pruebas.
-        </p>
+    <section class="sprint-card" id="kubernetes">
+        <h2>4. Despliegue en Kubernetes</h2>
+
+        <h3>Inicio de Minikube y verificación del nodo</h3>
+        <pre><code>minikube start
+minikube kubectl -- get nodes
+minikube kubectl -- get pods -A</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-nodo-ready.png"
+                 alt="Nodo Minikube Ready y pods del sistema Running" loading="lazy">
+            <figcaption>Nodo minikube en estado Ready y pods del sistema en ejecución.</figcaption>
+        </figure>
+
+        <h3>Configuración del Deployment</h3>
+        <p><a href="https://github.com/sebs-rl/proyecto-so-g08/blob/main/deployment.yaml">Consultar deployment.yaml en el repositorio</a></p>
+        <pre><code>cat deployment.yaml</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-deployment-yaml.png"
+                 alt="Contenido de deployment.yaml con dos réplicas" loading="lazy">
+            <figcaption>Deployment g08-debian: imagen quinterosaray/g08-debian:1.0, dos réplicas y comando sleep infinity.</figcaption>
+        </figure>
+
+        <h3>Despliegue de dos réplicas</h3>
+        <pre><code>minikube kubectl -- apply -f deployment.yaml
+minikube kubectl -- rollout status deployment/g08-debian --timeout=300s
+minikube kubectl -- get deployments
+minikube kubectl -- get pods -o wide</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-dos-replicas.png"
+                 alt="Deployment con dos réplicas disponibles y dos pods Running" loading="lazy">
+            <figcaption>Deployment 2/2 y ambos pods en estado Running.</figcaption>
+        </figure>
+
+        <h3>Verificación dentro de un pod</h3>
+        <pre><code>minikube kubectl -- exec -it deployment/g08-debian -- bash
+whoami
+git --version
+exit</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-usuario-git.png"
+                 alt="Terminal dentro del pod con el usuario grupo08 y Git instalado" loading="lazy">
+            <figcaption>Usuario grupo08 y Git 2.47.3 dentro del pod.</figcaption>
+        </figure>
+
+        <h3>Escalamiento a cuatro réplicas</h3>
+        <pre><code>minikube kubectl -- scale deployment/g08-debian --replicas=4
+minikube kubectl -- rollout status deployment/g08-debian --timeout=180s
+minikube kubectl -- get pods -o wide</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-cuatro-replicas.png"
+                 alt="Cuatro pods en ejecución tras el escalamiento" loading="lazy">
+            <figcaption>Cuatro pods disponibles en estado Running tras el escalamiento.</figcaption>
+        </figure>
+
+        <h3>Eliminación y recreación de un pod</h3>
+        <pre><code>minikube kubectl -- get pods
+minikube kubectl -- delete pod g08-debian-f496dbf98-44t6h
+minikube kubectl -- get pods</code></pre>
+
+        <figure>
+            <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/kubernetes/consola-kubernetes-recreacion-pod.png"
+                 alt="Listado de cuatro pods antes y después de eliminar uno" loading="lazy">
+            <figcaption>Listado antes y después: pod terminado en 44t6h eliminado; nuevo pod rmxp2; cuatro pods Running.</figcaption>
+        </figure>
     </section>
 
     <section class="sprint-card" id="conclusion">
@@ -187,8 +257,8 @@ docker pull USUARIO_DOCKERHUB/g08-debian:1.0</code></pre>
         <p>
             Durante este sprint se avanzó en la creación de una imagen
             Docker basada en Debian 13, la construcción y administración
-            de contenedores y la publicación de la imagen en Docker Hub.
-            Estas actividades permitieron aplicar los conocimientos
+            de contenedores, la publicación de la imagen en Docker Hub y
+            su despliegue en Kubernetes. Estas actividades permitieron aplicar los conocimientos
             sobre contenedores y fortalecer el manejo de herramientas
             de administración de sistemas.
         </p>
