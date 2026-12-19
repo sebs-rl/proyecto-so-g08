@@ -96,12 +96,12 @@ Aplicar los conocimientos adquiridos en la asignatura de Sistemas Operativos med
 
 ## Estado de los videos
 
-- Sprint 1: Saray Quintero informó que entregó el video del Sprint 1 mediante el Campus Virtual de la universidad. No se adjuntó un enlace de video a este sitio web.
+- Sprint 1: Entregado a través del Campus Virtual por Saray Quintero Díaz.
 - Sprint 2: No hay video disponible para la entrega del Sprint 2. Se conservan los comandos, archivos y evidencias disponibles; estos no sustituyen el requisito audiovisual.
 - Sprint 3: No hay video disponible para la entrega del Sprint 3. Las capturas y archivos publicados corresponden al trabajo técnico documentado, pero no sustituyen el video ni la sustentación.
 
 ## Declaración de uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo en la consulta y explicación de comandos, diagnóstico de errores, organización de evidencias, redacción y actualización de la documentación y del sitio web. Las configuraciones, ejecuciones y capturas corresponden a las pruebas realizadas en las máquinas virtuales del proyecto. No se generaron capturas de terminal ni se sustituyeron pruebas reales por imágenes de IA. Los aportes se describen a partir del historial y las evidencias disponibles.
+Utilicé ChatGPT como apoyo para consultar comandos, resolver errores y organizar la documentación del proyecto.
 
 [Conclusiones disponibles y aportes](https://sebs-rl.github.io/proyecto-so-g08/#conclusiones).

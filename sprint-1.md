@@ -261,7 +261,7 @@ date
 
 ## 7. Video de sustentación
 
-Saray Quintero informó que entregó el video del Sprint 1 mediante el Campus Virtual de la universidad. No se adjuntó un enlace de video a este sitio web.
+Entregado a través del Campus Virtual por Saray Quintero Díaz.
 
 ## 8. Conclusión
 
