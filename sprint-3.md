@@ -119,6 +119,18 @@ docker ps -a
 docker images
 ```
 
+### Explicación de comandos
+
+| Comando | Explicación |
+|---|---|
+| `docker run` | Crea un contenedor a partir de la imagen y ejecuta Bash en modo interactivo. |
+| `docker ps` | Lista los contenedores activos; con -a también muestra los detenidos. |
+| `docker exec` | Ejecuta un comando en un contenedor activo; whoami verifica el usuario. |
+| `docker logs` | Consulta la salida registrada por el contenedor. |
+| `docker inspect` | Obtiene información detallada de la configuración y el estado. |
+| `docker stop` | Detiene de forma controlada el contenedor. |
+| `docker rm` | Elimina el contenedor detenido, sin borrar la imagen. |
+
 ### Evidencias
 
 ![Contenedor interactivo](evidencias/sprint3/contenedor/consola-docker-contenedor-interactivo.png)
@@ -196,6 +208,12 @@ minikube kubectl -- get pods -A
 
 *Nodo minikube en estado Ready y pods del sistema en ejecución.*
 
+Minikube se reanudó con el usuario normal y el controlador Docker del perfil existente. El comando de arranque inicial solicitado por la guía es minikube start --driver=docker; la prueba de reanudación disponible usó minikube start.
+
+### Dificultad y solución: DNS
+
+Durante el despliegue aparecieron ErrImagePull e ImagePullBackOff. La consulta de eventos mostró que el nodo no podía resolver registry-1.docker.io porque el servidor DNS 192.168.49.1 rechazaba las consultas. Se ajustó temporalmente /etc/resolv.conf dentro del nodo mediante minikube ssh, usando los servidores 1.1.1.1 y 1.0.0.1, y se verificó la resolución con getent ahostsv4. Tras recrear los pods y comprobar el rollout, las réplicas quedaron en Running. El ajuste puede perderse al reiniciar Minikube; no se verificó una solución persistente.
+
 ### Configuración del Deployment
 [Consultar deployment.yaml en el repositorio](deployment.yaml)
 ```bash
@@ -242,6 +260,8 @@ minikube kubectl -- get pods -o wide
 *Cuatro pods disponibles en estado Running tras el escalamiento.*
 
 ### Eliminación y recreación de un pod
+
+El controlador del ReplicaSet asociado al Deployment comprueba el número de pods que coinciden con la etiqueta de la aplicación. Como el Deployment se escaló a cuatro réplicas, al eliminar un pod el ReplicaSet detectó que quedaban tres y creó uno nuevo para recuperar el estado deseado. El Deployment administra el ReplicaSet; el nuevo pod tiene un identificador diferente.
 ```bash
 minikube kubectl -- get pods
 minikube kubectl -- delete pod g08-debian-f496dbf98-44t6h
@@ -271,6 +291,12 @@ cat codigo_sprint3.txt
 ![Código del Sprint 3 en g08-grafica](evidencias/sprint3/codigo-sprint3/grafica-codigo-sprint3.png)
 
 ---
+
+## 7. Sitio web y video
+
+[Portada y documentación final](https://sebs-rl.github.io/proyecto-so-g08/).
+
+No hay video disponible para la entrega del Sprint 3. Las capturas y archivos publicados corresponden al trabajo técnico documentado, pero no sustituyen el video ni la sustentación.
 
 ## Conclusión
 

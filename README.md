@@ -14,12 +14,14 @@ También vamos a configurar la comunicación entre ambas máquinas mediante red 
 
 ## Integrantes del grupo
 
-| Integrante | Responsabilidad |
+| Integrante | Aportes identificados |
 |---|---|
-| Saray Quintero Díaz | Máquinas virtuales y red |
-| Sebastián Ramírez | Coordinación y repositorio |
-| Jorge Arley Muriel | Docker y scripts |
-| Daniel Alejandro Realpe | Sitio web |
+| Saray Quintero Díaz | Realizó la mayor parte de las configuraciones y pruebas documentadas: recuperación de las VM, red, SSH, usuarios, permisos, firewall, scripts, procesos, Docker, Docker Hub y Kubernetes. Cargó evidencias y actualizó la documentación y el sitio. |
+| Sebastián Ramírez | Creó el repositorio, el plan de trabajo, la ficha de versiones y la estructura inicial de la documentación del Sprint 1. Actualizó el registro de responsabilidades. |
+| Jorge Arley Muriel | Organizó evidencias de instalación de la VM gráfica, aportó la versión inicial del Dockerfile y actualizó la documentación de los tres sprints, con evidencias de Docker en el Sprint 2. |
+| Daniel Alejandro Realpe | Desarrolló la estructura visual y las páginas del sitio; documentó evidencias de la VM de consola en el Sprint 1 y organizó la documentación y las rutas de imágenes de los sprints 2 y 3. |
+
+Los aportes se describen según el historial y las evidencias disponibles, no según el rol inicialmente asignado.
 
 ## Distribuciones asignadas
 
@@ -42,6 +44,7 @@ También vamos a configurar la comunicación entre ambas máquinas mediante red 
 
 - [Plan de trabajo](plan/plan-de-trabajo.md): responsabilidades de los integrantes y cronograma de actividades.
 - [Ficha de versiones](plan/ficha-version.md): información técnica de las distribuciones asignadas al grupo.
+- [Página web del Sprint 0](docs/sprint0.html).
 
 ### Sprint 1 - Montaje
 
@@ -77,6 +80,9 @@ Durante la recuperación del 4 de diciembre de 2026 se corrigieron las configura
 - [Construcción de la imagen Docker](evidencias/sprint3/dockerfile/).
 - [Administración de contenedores](evidencias/sprint3/contenedor/).
 - [Publicación y descarga de la imagen en Docker Hub](evidencias/sprint3/dockerhub/).
+- [Dockerfile](Dockerfile) y [Deployment YAML](deployment.yaml).
+- [Evidencias de Kubernetes](evidencias/sprint3/kubernetes/).
+- [Código del Sprint 3](evidencias/sprint3/codigo-sprint3/).
 
 ## Sitio web del proyecto
 
@@ -86,3 +92,16 @@ Durante la recuperación del 4 de diciembre de 2026 se corrigieron las configura
 ## Objetivo
 
 Aplicar los conocimientos adquiridos en la asignatura de Sistemas Operativos mediante la instalación, configuración y administración de sistemas Linux, el uso de herramientas de virtualización y la implementación de tecnologías de contenedores.
+
+
+## Estado de los videos
+
+- Sprint 1: Saray Quintero informó que entregó el video del Sprint 1 mediante el Campus Virtual de la universidad. No se adjuntó un enlace de video a este sitio web.
+- Sprint 2: No hay video disponible para la entrega del Sprint 2. Se conservan los comandos, archivos y evidencias disponibles; estos no sustituyen el requisito audiovisual.
+- Sprint 3: No hay video disponible para la entrega del Sprint 3. Las capturas y archivos publicados corresponden al trabajo técnico documentado, pero no sustituyen el video ni la sustentación.
+
+## Declaración de uso de inteligencia artificial
+
+Se utilizó ChatGPT como apoyo en la consulta y explicación de comandos, diagnóstico de errores, organización de evidencias, redacción y actualización de la documentación y del sitio web. Las configuraciones, ejecuciones y capturas corresponden a las pruebas realizadas en las máquinas virtuales del proyecto. No se generaron capturas de terminal ni se sustituyeron pruebas reales por imágenes de IA. Los aportes se describen a partir del historial y las evidencias disponibles.
+
+[Conclusiones disponibles y aportes](https://sebs-rl.github.io/proyecto-so-g08/#conclusiones).

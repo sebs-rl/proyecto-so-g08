@@ -132,7 +132,7 @@ cat /etc/fstab</code></pre>
             <tbody>
                 <tr><td>/</td><td>10 GiB</td><td>Sistema operativo y herramientas.</td></tr>
                 <tr><td>/home</td><td>3 GiB</td><td>Archivos personales del usuario.</td></tr>
-                <tr><td>/var</td><td>8 GiB</td><td>Registros, datos variables y servicios como Docker.</td></tr>
+                <tr><td>/var</td><td>8 GiB (instalación inicial)</td><td>Registros, datos variables y servicios como Docker. Ampliado a 16 GiB el 18/12/2026.</td></tr>
                 <tr><td>/boot</td><td>1 GiB</td><td>Kernel y archivos de arranque.</td></tr>
                 <tr><td>Swap</td><td>2 GiB</td><td>Memoria de intercambio.</td></tr>
                 <tr><td>BIOS Boot</td><td>1 MiB</td><td>Arranque mediante GRUB en BIOS y GPT.</td></tr>
@@ -176,6 +176,7 @@ cat /etc/fstab</code></pre>
             <figcaption>Comprobación de las particiones independientes.</figcaption>
         </figure>
 
+        <p>Actualización posterior: el 18 de diciembre se amplió <code>/var</code> a 16 GiB para disponer de espacio para Docker y Minikube. La tabla conserva los tamaños de la instalación inicial.</p><figure><img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint2/docker/consola-docker-var-ampliado.png" alt="Ampliación de /var a 16 GiB" loading="lazy"><figcaption>Verificación posterior del espacio ampliado, Sprint 2.</figcaption></figure>
         <h3>Herramientas instaladas</h3>
         <pre><code>sudo dnf install -y make rsync curl git wget</code></pre>
         <figure>
@@ -361,7 +362,7 @@ cat ~/codigo_sprint1.txt</code></pre>
 
     <section class="sprint-card" id="video">
         <h2>7. Video de sustentación</h2>
-        <p>Pendiente de grabación y publicación.</p>
+        <p>Saray Quintero informó que entregó el video del Sprint 1 mediante el Campus Virtual de la universidad. No se adjuntó un enlace de video a este sitio web.</p>
     </section>
 
     <section class="sprint-card" id="conclusion">

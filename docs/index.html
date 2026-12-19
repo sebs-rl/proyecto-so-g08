@@ -43,6 +43,8 @@
                 <a href="#equipo">Integrantes</a>
                 <a href="#sistemas">Sistemas</a>
                 <a href="#sprints">Sprints</a>
+                <a href="#comparativo">Comparativo</a>
+                <a href="#conclusiones">Conclusiones</a>
             </div>
 
             <a href="sprint1.html" class="nav-button">
@@ -199,8 +201,7 @@
                 <h2>Personas detrás del proyecto</h2>
 
                 <p>
-                    Cuatro integrantes, diferentes responsabilidades y
-                    un objetivo común.
+                    Aportes identificados en el historial del repositorio y en las evidencias del proyecto. Las actividades descritas corresponden a contribuciones verificables, no únicamente a los roles inicialmente asignados.
                 </p>
 
             </div>
@@ -213,9 +214,9 @@
 
                     <h3>Saray Quintero Díaz</h3>
 
-                    <span class="role">
-                        Máquinas virtuales y red
-                    </span>
+                    <span class="role">Máquinas virtuales, red y ejecución técnica</span>
+                    <p class="team-contribution">Realizó la mayor parte de las configuraciones y pruebas documentadas: recuperación de las VM, red, SSH, usuarios, permisos, firewall, scripts, procesos, Docker, Docker Hub y Kubernetes. Cargó evidencias y actualizó la documentación y el sitio.</p>
+                    <a class="text-link" href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/?author=qd195x">Ver aportes en GitHub</a>
 
                 </article>
 
@@ -225,9 +226,9 @@
 
                     <h3>Sebastián Ramírez</h3>
 
-                    <span class="role">
-                        Coordinación y repositorio
-                    </span>
+                    <span class="role">Coordinación inicial y repositorio</span>
+                    <p class="team-contribution">Creó el repositorio, el plan de trabajo, la ficha de versiones y la estructura inicial de la documentación del Sprint 1. Actualizó el registro de responsabilidades.</p>
+                    <a class="text-link" href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/?author=sebs-rl">Ver aportes en GitHub</a>
 
                 </article>
 
@@ -237,9 +238,9 @@
 
                     <h3>Jorge Arley Muriel</h3>
 
-                    <span class="role">
-                        Docker y scripts
-                    </span>
+                    <span class="role">Documentación y aportes iniciales a Docker</span>
+                    <p class="team-contribution">Organizó evidencias de instalación de la VM gráfica, aportó la versión inicial del Dockerfile y actualizó la documentación de los tres sprints, con evidencias de Docker en el Sprint 2.</p>
+                    <a class="text-link" href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/?author=jorgemuriel-hue">Ver aportes en GitHub</a>
 
                 </article>
 
@@ -249,9 +250,9 @@
 
                     <h3>Daniel Alejandro Realpe</h3>
 
-                    <span class="role">
-                        Desarrollo del sitio web
-                    </span>
+                    <span class="role">Sitio web y documentación</span>
+                    <p class="team-contribution">Desarrolló la estructura visual y las páginas del sitio; documentó evidencias de la VM de consola en el Sprint 1 y organizó la documentación y las rutas de imágenes de los sprints 2 y 3.</p>
+                    <a class="text-link" href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/?author=daniel-alejandro21">Ver aportes en GitHub</a>
 
                 </article>
 
@@ -281,7 +282,7 @@
 
                     <div class="system-icon" aria-hidden="true">🐧</div>
 
-                    <h3>Pop!_OS</h3>
+                    <h3>Pop!_OS 26.04 LTS</h3>
 
                     <p>Máquina virtual gráfica.</p>
 
@@ -293,7 +294,7 @@
 
                     <div class="system-icon" aria-hidden="true">⚙️</div>
 
-                    <h3>AlmaLinux</h3>
+                    <h3>AlmaLinux 10.3 Minimal</h3>
 
                     <p>Máquina virtual de consola.</p>
 
@@ -305,7 +306,7 @@
 
                     <div class="system-icon" aria-hidden="true">🐳</div>
 
-                    <h3>Debian</h3>
+                    <h3>Debian 13 (Trixie)</h3>
 
                     <p>Imagen base de Docker.</p>
 
@@ -317,6 +318,8 @@
 
         </section>
 
+
+        <p class="ficha-link">Ver la <a href="sprint0.html#fichas">ficha de verificación de las tres distribuciones</a> con requisitos, versión, soporte y fuentes de consulta.</p>
 
         <!-- ETAPAS DEL PROYECTO -->
         <section class="section timeline-section" id="sprints">
@@ -351,6 +354,7 @@
                             Organización del equipo, distribución de
                             responsabilidades y creación del repositorio.
                         </p>
+                        <a href="sprint0.html" class="text-link">Consultar Sprint 0 →</a>
 
                     </div>
 
@@ -388,7 +392,7 @@
                     <div class="timeline-content">
 
                         <span class="timeline-status planned">
-                            ETAPA PLANIFICADA
+                            DOCUMENTACIÓN
                         </span>
 
                         <h3>Sprint 2 — Servicios</h3>
@@ -397,6 +401,7 @@
                             Administración de usuarios, permisos,
                             firewall, scripts y Docker.
                         </p>
+                        <a href="sprint2.html" class="text-link">Consultar Sprint 2 →</a>
 
                     </div>
 
@@ -409,7 +414,7 @@
                     <div class="timeline-content">
 
                        <span class="timeline-status planned">
-                            EN DESARROLLO
+                            DOCUMENTACIÓN DE CIERRE
                         </span>
 
                         <h3>Sprint 3 — Cierre</h3>
@@ -431,6 +436,28 @@
 
         </section>
 
+<section class="sprint-card" id="comparativo">
+<h2>Cuadro comparativo de distribuciones</h2>
+<p>Comparación entre las distribuciones asignadas. Los comandos son referencias de administración; las pruebas efectivamente realizadas se documentan en las evidencias de cada sprint. Debian se utilizó como imagen Docker, no como tercera máquina virtual.</p><div class="table-scroll"><table class="sprint-table"><thead><tr><th>Aspecto</th><th>Pop!_OS</th><th>AlmaLinux</th><th>Debian (Docker)</th></tr></thead><tbody><tr><th scope="row">Instalador</th><td>Instalador gráfico de Pop!_OS; opción avanzada.</td><td>Anaconda en modo de instalación mínima.</td><td>No aplica: imagen oficial de contenedor.</td></tr>
+<tr><th scope="row">Herramienta de particionado</th><td>GParted / particionado avanzado; ext4.</td><td>Anaconda, particionado personalizado con LVM y XFS.</td><td>No aplica: utiliza almacenamiento administrado por Docker.</td></tr>
+<tr><th scope="row">Instalar paquetes</th><td><code>sudo apt install paquete</code></td><td><code>sudo dnf install paquete</code></td><td><code>apt-get install paquete</code> (durante la construcción).</td></tr>
+<tr><th scope="row">Actualizar paquetes</th><td><code>sudo apt update</code> y <code>sudo apt upgrade</code></td><td><code>sudo dnf update</code></td><td><code>apt-get update</code> y reconstrucción de la imagen con los paquetes actualizados.</td></tr>
+<tr><th scope="row">Firewall</th><td>UFW, si está instalado; <code>sudo ufw status</code>.</td><td>firewalld; <code>sudo firewall-cmd --list-all</code>.</td><td>Gestionado por el anfitrión y las redes Docker; no se configuró firewall dentro de la imagen.</td></tr>
+<tr><th scope="row">Grupo de administradores</th><td><code>sudo</code></td><td><code>wheel</code></td><td>El usuario <code>grupo08</code> se creó sin permisos de administrador.</td></tr>
+<tr><th scope="row">Iniciar y detener servicios</th><td><code>sudo systemctl start servicio</code> / <code>sudo systemctl stop servicio</code></td><td><code>sudo systemctl start servicio</code> / <code>sudo systemctl stop servicio</code></td><td>La imagen no usa systemd; se controla el contenedor con <code>docker start</code> / <code>docker stop</code>.</td></tr></tbody></table></div><p>Detalles y fuentes: <a href="sprint0.html#fichas">fichas de verificación</a>, <a href="sprint1.html">instalación de las VM</a>, <a href="sprint2.html">administración de AlmaLinux</a> y <a href="sprint3.html">Docker y Kubernetes</a>.</p>
+</section>
+<section class="sprint-card" id="conclusiones">
+<h2>Conclusiones individuales</h2>
+<h3>Saray Quintero Díaz</h3><p>Mi participación se centró en configurar las máquinas virtuales, realizar las pruebas y documentar los resultados. Aprendí a administrar Linux y a construir, publicar y desplegar contenedores. Una dificultad fue el problema de resolución DNS de Minikube, que solucioné ajustando los servidores DNS del nodo y verificando la descarga de la imagen. En un próximo proyecto organizaría las pruebas y el registro de evidencias desde el inicio, además de distribuir y revisar las responsabilidades con mayor anticipación.</p><h3>Sebastián Ramírez</h3><p class="pending">No se incluye una conclusión personal aportada por el integrante.</p><h3>Jorge Arley Muriel</h3><p class="pending">No se incluye una conclusión personal aportada por el integrante.</p><h3>Daniel Alejandro Realpe</h3><p class="pending">No se incluye una conclusión personal aportada por el integrante.</p>
+</section>
+<section class="sprint-card" id="videos">
+<h2>Estado de los videos de entrega</h2>
+<ul class="delivery-list"><li><a href="sprint1.html#video">Sprint 1:</a> entregado por Campus Virtual según Saray; no enlazado en el sitio.</li><li><a href="sprint2.html#video">Sprint 2:</a> no hay video disponible para la entrega.</li><li><a href="sprint3.html#video">Sprint 3:</a> no hay video disponible para la entrega.</li></ul><p>La documentación disponible no reemplaza el requisito de video ni demuestra participación individual en una sustentación.</p>
+</section>
+<section class="sprint-card" id="ia">
+<h2>Declaración de uso de inteligencia artificial</h2>
+<p>Se utilizó ChatGPT como apoyo en la consulta y explicación de comandos, diagnóstico de errores, organización de evidencias, redacción y actualización de la documentación y del sitio web. Las configuraciones, ejecuciones y capturas corresponden a las pruebas realizadas en las máquinas virtuales del proyecto. No se generaron capturas de terminal ni se sustituyeron pruebas reales por imágenes de IA. Los aportes se describen a partir del historial y las evidencias disponibles.</p><p><a href="https://github.com/sebs-rl/proyecto-so-g08">Repositorio del proyecto</a> · <a href="https://github.com/sebs-rl/proyecto-so-g08/commits/main/">Historial de commits</a></p>
+</section>
     </main>
 
 
@@ -442,6 +469,7 @@
             <div>
                 <h3>Sistemas Operativos · Grupo 08</h3>
                 <p>Universidad del Valle · Sede Yumbo</p>
+                <p><a href="https://github.com/sebs-rl/proyecto-so-g08">Repositorio en GitHub</a></p>
             </div>
 
             <p class="footer-copy">

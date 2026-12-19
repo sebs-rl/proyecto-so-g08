@@ -200,7 +200,9 @@ También se creó un lanzador `.desktop` para facilitar su ejecución desde el e
 
 [Ver archivo organizador.desktop](evidencias/sprint2/script-grafico/organizador.desktop)
 
-![Selección de carpeta](evidencias/sprint2/script-grafico/grafica-organizador-seleccion-carpeta.png)
+![Explorador de archivos](evidencias/sprint2/script-grafico/grafica-organizador-seleccion-carpeta.png)
+
+El archivo del lanzador y el resultado de la organización están disponibles. La captura de la carpeta muestra el explorador de archivos, no el selector del script; no se conserva una captura que demuestre directamente la ejecución mediante el icono o lanzador gráfico.
 
 ![Resultado del organizador](evidencias/sprint2/script-grafico/grafica-organizador-resultado.png)
 
@@ -339,6 +341,24 @@ df -h /var/lib/docker
 ![Verificación del almacenamiento](evidencias/sprint2/docker/consola-docker-verificacion-almacenamiento.png)
 
 ---
+
+### Alcance de los permisos y documentación
+
+Pertenecer al grupo docker permite comunicarse con el daemon de Docker sin usar sudo. En una instalación convencional, ese acceso implica privilegios equivalentes a los de root sobre el anfitrión; por eso debe limitarse a usuarios de confianza.
+
+[Prueba de docker ps sin sudo (Sprint 3)](evidencias/sprint3/contenedor/consola-docker-administracion-contenedor.png). Referencia de instalación: [Docker para RHEL](https://docs.docker.com/engine/install/rhel/). No se conserva un registro completo del procedimiento exacto de instalación.
+
+## 9. Código del Sprint 2
+
+`cat ~/codigo_sprint2.txt` y `date`.
+
+![Código consola](evidencias/sprint2/codigo-sprint2/consola-codigo-sprint2.png)
+
+![Código gráfica](evidencias/sprint2/codigo-sprint2/grafica-codigo-sprint2.png)
+
+## 10. Video
+
+No hay video disponible para la entrega del Sprint 2. Se conservan los comandos, archivos y evidencias disponibles; estos no sustituyen el requisito audiovisual.
 
 ## Entregables
 

@@ -8,8 +8,7 @@
 |---|---|---|
 | Versión elegida y fecha de lanzamiento | Pop!_OS 26.04 LTS, publicada el 24 de noviembre de 2026. Inicialmente se había seleccionado la versión 24.04 LTS. | https://system76.com/blog/post/pop_os-26-04-lts-has-landed |
 | Hasta cuándo recibe actualizaciones de seguridad | La fecha de referencia para la finalización del soporte general de Pop!_OS 26.04 LTS es el 29 de mayo de 2031. El mantenimiento depende también de la política de versiones LTS de System76. | https://endoflife.date/pop-os |
-| Requisitos de hardware y si funciona en VirtualBox | Se recomienda un procesador de 64 bits, 4 GB de RAM y 16 GB de almacenamiento. Su funcionamiento en VirtualBox fue comprobado durante el Sprint 1. | https://system76.com/download-pop/ |
-https://support.system76.com/support/install-pop |
+| Requisitos de hardware y si funciona en VirtualBox | Se recomienda un procesador de 64 bits, 4 GB de RAM y 16 GB de almacenamiento. Su funcionamiento en VirtualBox fue comprobado durante el Sprint 1. | https://system76.com/download-pop/ — https://support.system76.com/support/install-pop |
 | ¿El instalador permite particionado manual? | Sí. El instalador ofrece la opción Avanzada, que permite configurar las particiones. | https://support.system76.com/support/install-pop |
 | Guía oficial para instalar Docker Engine en esa familia | Pop!_OS está basado en Ubuntu. Se puede consultar la guía de Docker para Ubuntu, aunque Docker aclara que la instalación en distribuciones derivadas no está oficialmente soportada. | https://docs.docker.com/engine/install/ubuntu/ |
 | Imagen base del Dockerfile para esa versión | No aplica. Pop!_OS es la distribución de la máquina virtual gráfica; la imagen base asignada al grupo para Docker es Debian. | https://hub.docker.com/_/debian |

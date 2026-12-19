@@ -81,7 +81,7 @@ La máquina cuenta con 4 GiB de memoria RAM, dos procesadores virtuales y un dis
 |---|---|---|
 | `/` | 10 GiB | Almacena el sistema operativo y las herramientas instaladas. |
 | `/home` | 3 GiB | Almacena los archivos personales del usuario. |
-| `/var` | 8 GiB | Almacena registros, datos variables y archivos de servicios como Docker. |
+| `/var` | 8 GiB inicialmente; 16 GiB desde el 18/12/2026 | Almacena registros, datos variables y archivos de servicios como Docker. |
 | `/boot` | 1 GiB | Almacena el kernel y los archivos necesarios para el arranque. |
 | Swap | 2 GiB | Sirve como memoria de intercambio. |
 | BIOS Boot | 1 MiB | Permite el arranque mediante GRUB en un disco GPT con BIOS. |
@@ -261,10 +261,13 @@ date
 
 ## 7. Video de sustentación
 
-Pendiente de grabación y publicación.
+Saray Quintero informó que entregó el video del Sprint 1 mediante el Campus Virtual de la universidad. No se adjuntó un enlace de video a este sitio web.
 
 ## 8. Conclusión
 
 Durante la recuperación del Sprint 1 se corrigieron las configuraciones pendientes de las máquinas virtuales, se realizó el particionado manual de AlmaLinux, se verificaron las herramientas solicitadas y se comprobó la comunicación entre ambas máquinas mediante ping y SSH.
 
 También se crearon las instantáneas y se almacenó el código correspondiente al grupo 08 en ambas máquinas virtuales.
+
+
+**Actualización posterior:** [evidencia de la ampliación de `/var` a 16 GiB](evidencias/sprint2/docker/consola-docker-var-ampliado.png), realizada el 18 de diciembre de 2026.

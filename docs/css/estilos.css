@@ -923,3 +923,17 @@ a:focus-visible {
         padding: 8px;
     }
 }
+
+/* Cierre: aportes y documentación */
+.team-contribution { margin-top:12px; font-size:13px; line-height:1.65; color:var(--muted); text-align:left; }
+.team-card .text-link { font-size:12px; }
+.ficha-link { margin:-35px 0 55px; }
+.ficha-link a { color:var(--accent-dark); font-weight:700; }
+.table-scroll { overflow-x:auto; }
+.table-scroll .sprint-table { min-width:680px; }
+.table-scroll tbody th { background:#eaf5ff; color:var(--primary); }
+.delivery-list { margin:12px 0 18px 20px; }
+.delivery-list li { margin-bottom:9px; }
+.sprint-card .pending { margin-top:8px; }
+.footer a { color:#c3e9ff; text-decoration:underline; }
+@media (max-width:600px){.ficha-link {margin:-25px 0 40px;}}

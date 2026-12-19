@@ -22,6 +22,8 @@
             <a href="#dockerhub">Docker Hub</a>
             <a href="#kubernetes">Kubernetes</a>
             <a href="#codigo">Código</a>
+            <a href="#sitio">Sitio</a>
+            <a href="#video">Video</a>
         </div>
     </nav>
 
@@ -115,6 +117,8 @@ docker rm g08-prueba
 docker ps -a
 docker images</code></pre>
 
+        <h3>¿Qué hace cada comando?</h3>
+        <table class="sprint-table"><thead><tr><th>Comando</th><th>Explicación</th></tr></thead><tbody><tr><td><code>docker run</code></td><td>Crea un contenedor a partir de la imagen y ejecuta Bash en modo interactivo.</td></tr><tr><td><code>docker ps</code></td><td>Lista los contenedores activos; con -a también muestra los detenidos.</td></tr><tr><td><code>docker exec</code></td><td>Ejecuta un comando en un contenedor activo; whoami verifica el usuario.</td></tr><tr><td><code>docker logs</code></td><td>Consulta la salida registrada por el contenedor.</td></tr><tr><td><code>docker inspect</code></td><td>Obtiene información detallada de la configuración y el estado.</td></tr><tr><td><code>docker stop</code></td><td>Detiene de forma controlada el contenedor.</td></tr><tr><td><code>docker rm</code></td><td>Elimina el contenedor detenido, sin borrar la imagen.</td></tr></tbody></table>
         <figure>
             <img src="https://raw.githubusercontent.com/sebs-rl/proyecto-so-g08/main/evidencias/sprint3/contenedor/consola-docker-contenedor-interactivo.png"
                  alt="Ejecución interactiva del contenedor">
@@ -185,7 +189,7 @@ docker run --rm quinterosaray/g08-debian:1.0 whoami</code></pre>
     <section class="sprint-card" id="kubernetes">
         <h2>4. Despliegue en Kubernetes</h2>
 
-        <h3>Inicio de Minikube y verificación del nodo</h3>
+        <h3>Inicio de Minikube y verificación del nodo</h3><p>Minikube se reanudó con el usuario normal y el controlador Docker del perfil existente. El comando de arranque inicial solicitado por la guía es minikube start --driver=docker; la prueba de reanudación disponible usó minikube start.</p>
         <pre><code>minikube start
 minikube kubectl -- get nodes
 minikube kubectl -- get pods -A</code></pre>
@@ -196,7 +200,9 @@ minikube kubectl -- get pods -A</code></pre>
             <figcaption>Nodo minikube en estado Ready y pods del sistema en ejecución.</figcaption>
         </figure>
 
-        <h3>Configuración del Deployment</h3>
+        <h3>Dificultad y solución: conexión con Docker Hub</h3><p>Durante el despliegue aparecieron ErrImagePull e ImagePullBackOff. La consulta de eventos mostró que el nodo no podía resolver registry-1.docker.io porque el servidor DNS 192.168.49.1 rechazaba las consultas. Se ajustó temporalmente /etc/resolv.conf dentro del nodo mediante minikube ssh, usando los servidores 1.1.1.1 y 1.0.0.1, y se verificó la resolución con getent ahostsv4. Tras recrear los pods y comprobar el rollout, las réplicas quedaron en Running. El ajuste puede perderse al reiniciar Minikube; no se verificó una solución persistente.</p><pre><code>minikube ssh -- 'cat /etc/resolv.conf'
+minikube ssh -- 'getent ahostsv4 registry-1.docker.io'</code></pre>
+<h3>Configuración del Deployment</h3>
         <p><a href="https://github.com/sebs-rl/proyecto-so-g08/blob/main/deployment.yaml">Consultar deployment.yaml en el repositorio</a></p>
         <pre><code>cat deployment.yaml</code></pre>
 
@@ -241,7 +247,7 @@ minikube kubectl -- get pods -o wide</code></pre>
             <figcaption>Cuatro pods disponibles en estado Running tras el escalamiento.</figcaption>
         </figure>
 
-        <h3>Eliminación y recreación de un pod</h3>
+        <h3>Eliminación y recreación de un pod</h3><p>El controlador del ReplicaSet asociado al Deployment comprueba el número de pods que coinciden con la etiqueta de la aplicación. Como el Deployment se escaló a cuatro réplicas, al eliminar un pod el ReplicaSet detectó que quedaban tres y creó uno nuevo para recuperar el estado deseado. El Deployment administra el ReplicaSet; el nuevo pod tiene un identificador diferente.</p>
         <pre><code>minikube kubectl -- get pods
 minikube kubectl -- delete pod g08-debian-f496dbf98-44t6h
 minikube kubectl -- get pods</code></pre>
@@ -274,7 +280,10 @@ cat codigo_sprint3.txt</code></pre>
         </figure>
     </section>
 
-    <section class="sprint-card" id="conclusion">
+    <section class="sprint-card" id="sitio"><h2>6. Sitio web del proyecto</h2><p>La portada reúne los aportes identificados, las fichas de versiones, las páginas de los cuatro sprints, el cuadro comparativo, las conclusiones disponibles y la declaración de uso de IA.</p><p><a href="index.html">Consultar el sitio web</a> · <a href="https://github.com/sebs-rl/proyecto-so-g08">Repositorio GitHub</a></p></section>
+<section class="sprint-card" id="video"><h2>7. Video del Sprint 3</h2><p>No hay video disponible para la entrega del Sprint 3. Las capturas y archivos publicados corresponden al trabajo técnico documentado, pero no sustituyen el video ni la sustentación.</p></section>
+
+<section class="sprint-card" id="conclusion">
         <h2>Conclusión</h2>
         <p>
             Durante este sprint se avanzó en la creación de una imagen
