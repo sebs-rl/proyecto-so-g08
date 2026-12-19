@@ -254,6 +254,24 @@ minikube kubectl -- get pods
 
 ---
 
+## 6. Código del Sprint 3
+
+```bash
+echo "YD08-4YNU" > codigo_sprint3.txt
+date
+cat codigo_sprint3.txt
+```
+
+### Máquina virtual de consola — AlmaLinux
+
+![Código del Sprint 3 en g08-consola](evidencias/sprint3/codigo-sprint3/consola-codigo-sprint3.png)
+
+### Máquina virtual gráfica — Pop!_OS
+
+![Código del Sprint 3 en g08-grafica](evidencias/sprint3/codigo-sprint3/grafica-codigo-sprint3.png)
+
+---
+
 ## Conclusión
 
 Durante este sprint se avanzó en la creación de una imagen Docker basada en Debian 13, la construcción y administración de contenedores y la publicación de la imagen en Docker Hub y su despliegue en Kubernetes. Estas actividades permitieron aplicar los conocimientos sobre contenedores y fortalecer el manejo de herramientas de virtualización y administración de sistemas.
